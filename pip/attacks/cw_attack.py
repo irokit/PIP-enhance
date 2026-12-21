@@ -27,7 +27,7 @@ class CWL2AttackWithoutLabels():
             loss = -model_loss + self.cw_const * torch.norm(perturbation) ** 2
             loss.backward()
             optimizer.step()
-            perturbation.data.clamp_(-1, 1)
+            perturbation.data.clamp_(-0.04, 0.04)
 
         adv_images = images + perturbation
         adv_images = torch.clamp(adv_images, min=0, max=1)

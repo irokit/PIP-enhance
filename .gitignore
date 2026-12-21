@@ -4,6 +4,7 @@ image_dir/
 pip/output_dir/
 pip/image_dir/
 pip/.venv/
+.venv/
 .uv_cache/
 .tmp/
 hf/
@@ -14,3 +15,7 @@ uv_cache/
 
 .pip-git-backup/
 pip/.git-legacy-backup/
+.venv/
+coco_images/
+pip/prelim/data/
+pip/prelim/annotation/
