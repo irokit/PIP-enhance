@@ -29,16 +29,16 @@ mpl.rcParams.update({
 })
 # Muted, colorblind-friendly scientific palette (low saturation)
 C = {
-    'blue': '#7392B0', 'orange': '#C89A73', 'green': '#82A18F',
-    'red': '#B17C7C', 'purple': '#91819E', 'gray': '#777777',
+    'blue': '#6285A5', 'orange': '#B9855E', 'green': '#6F907C',
+    'red': '#A56B6B', 'purple': '#806D8F', 'gray': '#777777',
     'light': '#D6DEE7', 'paper': '#FAFAFA',
 }
 # Lightness variants for related conditions (same hue family).
-BLUE_L = ['#B7C7D7', '#91A9BF', '#6C8BA8']
-GREEN_L = ['#B7C8BF', '#91AB9D', '#6C8F7C']
-PURPLE_L = ['#C6BFD0', '#A99DB8', '#8B7D9F']
+BLUE_L = ['#8FA8C0', '#7392B0', '#587999']
+GREEN_L = ['#8FA99B', '#74927F', '#597664']
+PURPLE_L = ['#9F94B1', '#827696', '#675A7C']
 HATCHES = ['', '///', '...', '\\\\', 'xxx', '---', '++']
-EDGE = '#565656'
+EDGE = 'white'
 
 # ---------- Fig. 1: RQ1 cross-attack gap ----------
 attacks = ['PGD', 'C&W', 'AutoAttack', 'UAP']
@@ -48,7 +48,7 @@ x = np.arange(len(attacks))
 colors = [C['blue'], C['orange'], C['green'], C['red']]
 bars = ax.bar(x, auroc, width=0.58, color=colors, edgecolor=EDGE, linewidth=0.6,
               hatch=HATCHES[:4])
-ax.axhline(0.95, color=EDGE, ls='--', lw=0.8, label='0.95 reference')
+ax.axhline(0.95, color='#565656', ls='--', lw=0.8, label='0.95 reference')
 ax.set_xticks(x, attacks, fontsize=5.6)
 ax.set_ylim(0.90, 1.01)
 ax.set_ylabel('AUROC')
@@ -70,8 +70,8 @@ fig2_fill = [C['blue'], C['orange'], BLUE_L[0], BLUE_L[1], BLUE_L[2], C['green']
 auc_bars = ax1.bar(x, auc, color=fig2_fill, edgecolor=EDGE, linewidth=0.6,
                    width=0.58, hatch=HATCHES[:7])
 # Use marker shape rather than color to distinguish the overlaid trend.
-ax1.plot(x, auc, linestyle='none', marker='o', color=EDGE, ms=3.2,
-         markerfacecolor='white', markeredgewidth=0.7)
+ax1.plot(x, auc, linestyle='none', marker='o', color='#4A4A4A', ms=3.0,
+         markerfacecolor='white', markeredgewidth=0.5)
 ax1.set_xticks(x, conds, rotation=40, ha='right', fontsize=5.2)
 ax1.set_ylim(0.93, 1.005)
 ax1.set_ylabel('UAP AUROC')
@@ -82,7 +82,7 @@ for i, v in enumerate(auc):
 markers = ['o', 's', '^', 'D', 'v', 'P', 'X']
 for i, (xf, yt) in enumerate(zip(fpr, tpr)):
     ax2.scatter(xf, yt, s=34, marker=markers[i], color=fig2_fill[i],
-                edgecolors=EDGE, linewidths=0.6, zorder=3)
+                edgecolors='white', linewidths=0.6, zorder=3)
 for i, lab in enumerate(['PGD','CW','CW-eq','PGD+CW','CW-2x','AA+UAP','4-attack']):
     ax2.annotate(lab, (fpr[i], tpr[i]), xytext=(3,3), textcoords='offset points', fontsize=5.0)
 ax2.set_xlabel('FPR (tpr95)')
