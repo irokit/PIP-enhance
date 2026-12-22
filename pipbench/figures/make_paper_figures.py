@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch  # noqa: F401
 
 OUT = Path('pipbench/figures')
 OUT.mkdir(parents=True, exist_ok=True)
@@ -25,10 +25,14 @@ mpl.rcParams.update({
     'axes.spines.top': False,
     'axes.spines.right': False,
 })
+# Muted, colorblind-friendly scientific palette (low saturation)
 C = {
-    'blue': '#2A6FBB', 'orange': '#E68619', 'green': '#3B8C6D',
-    'red': '#C43C39', 'purple': '#7B5EA7', 'gray': '#777777', 'light': '#B7C6D9',
+    'blue': '#5B7FA6', 'orange': '#C68A59', 'green': '#6B8F7A',
+    'red': '#A86060', 'purple': '#806D8F', 'gray': '#777777',
+    'light': '#D6DEE7', 'paper': '#FAFAFA',
 }
+HATCHES = ['', '///', '...', '\\\\', 'xxx', '---', '++']
+EDGE = '#4A4A4A'
 
 # ---------- Fig. 1: RQ1 cross-attack gap ----------
 attacks = ['PGD', 'C&W', 'AutoAttack', 'UAP']
@@ -36,8 +40,11 @@ auroc = [0.9922, 0.9611, 0.9953, 0.9433]
 fig, ax = plt.subplots(figsize=(3.45, 2.15))
 x = np.arange(len(attacks))
 colors = [C['blue'], C['orange'], C['green'], C['red']]
-bars = ax.bar(x, auroc, width=0.58, color=colors, edgecolor='white', linewidth=0.6)
-ax.axhline(0.95, color=C['gray'], ls='--', lw=0.8, label='0.95 reference')
+bars = ax.bar(x, auroc, width=0.58, color=colors, edgecolor=EDGE, linewidth=0.7,
+              hatch=HATCHES[:4])
+for b in bars:
+    b.set_facecolor(C['paper'])
+ax.axhline(0.95, color=EDGE, ls='--', lw=0.8, label='0.95 reference')
 ax.set_xticks(x, attacks)
 ax.set_ylim(0.90, 1.01)
 ax.set_ylabel('AUROC')
@@ -55,8 +62,11 @@ tpr = [0.6478, 0.8912, 0.7977, 0.8029, 0.8244, 0.9425, 0.8830]
 fpr = [0.0257, 0.0390, 0.0298, 0.0113, 0.0144, 0.0226, 0.0082]
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.35), gridspec_kw={'width_ratios':[1.25,1]})
 x = np.arange(len(conds))
-ax1.bar(x, auc, color=[C['light']]*7, edgecolor=C['blue'], linewidth=0.8, width=0.58)
-ax1.plot(x, auc, 'o', color=C['blue'], ms=3.5)
+auc_bars = ax1.bar(x, auc, color=C['paper'], edgecolor=EDGE, linewidth=0.7,
+                   width=0.58, hatch=HATCHES[:7])
+# Use marker shape rather than color to distinguish the overlaid trend.
+ax1.plot(x, auc, linestyle='none', marker='o', color=EDGE, ms=3.2,
+         markerfacecolor='white', markeredgewidth=0.7)
 ax1.set_xticks(x, conds, rotation=35, ha='right')
 ax1.set_ylim(0.93, 1.005)
 ax1.set_ylabel('UAP AUROC')
@@ -64,7 +74,10 @@ ax1.set_title('(a) Ranking quality')
 for i, v in enumerate(auc):
     ax1.text(i, v+0.003, f'{v:.3f}', ha='center', fontsize=6.5)
 # TPR-FPR tradeoff scatter
-ax2.scatter(fpr, tpr, s=38, c=np.arange(len(conds)), cmap='viridis', edgecolors='white', linewidths=0.5)
+markers = ['o', 's', '^', 'D', 'v', 'P', 'X']
+for i, (xf, yt) in enumerate(zip(fpr, tpr)):
+    ax2.scatter(xf, yt, s=34, marker=markers[i], color=C['paper'],
+                edgecolors=EDGE, linewidths=0.8, zorder=3)
 for i, lab in enumerate(['PGD','CW','CW-eq','PGD+CW','CW-2x','AA+UAP','4-attack']):
     ax2.annotate(lab, (fpr[i], tpr[i]), xytext=(3,3), textcoords='offset points', fontsize=6.5)
 ax2.set_xlabel('FPR (tpr95)')
@@ -85,8 +98,10 @@ base_fpr = [0.1122, 0.1429, 0.2653, 0.0]
 multi_fpr = [0.2143, 0.2041, 0.2347, 0.0]
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.5))
 x = np.arange(len(feats)); w = 0.36
-b1 = ax1.bar(x-w/2, base_tpr, w, label='PGD-only', color=C['light'], edgecolor=C['blue'], linewidth=0.7)
-b2 = ax1.bar(x+w/2, multi_tpr, w, label='Multi-attack', color=C['orange'], edgecolor='white', linewidth=0.6)
+b1 = ax1.bar(x-w/2, base_tpr, w, label='PGD-only', color=C['paper'],
+             edgecolor=EDGE, linewidth=0.7, hatch='')
+b2 = ax1.bar(x+w/2, multi_tpr, w, label='Multi-attack', color=C['paper'],
+             edgecolor=EDGE, linewidth=0.7, hatch='///')
 ax1.set_xticks(x, feats, fontsize=7)
 ax1.set_ylabel('UAP TPR')
 ax1.set_ylim(0, 0.9)
@@ -95,8 +110,10 @@ ax1.legend(frameon=False, loc='upper right')
 for bars in (b1,b2):
     for b in bars:
         ax1.text(b.get_x()+b.get_width()/2, b.get_height()+0.015, f'{b.get_height():.2f}', ha='center', fontsize=6)
-b1 = ax2.bar(x-w/2, base_fpr, w, label='PGD-only', color=C['light'], edgecolor=C['blue'], linewidth=0.7)
-b2 = ax2.bar(x+w/2, multi_fpr, w, label='Multi-attack', color=C['orange'], edgecolor='white', linewidth=0.6)
+b1 = ax2.bar(x-w/2, base_fpr, w, label='PGD-only', color=C['paper'],
+             edgecolor=EDGE, linewidth=0.7, hatch='')
+b2 = ax2.bar(x+w/2, multi_fpr, w, label='Multi-attack', color=C['paper'],
+             edgecolor=EDGE, linewidth=0.7, hatch='///')
 ax2.set_xticks(x, feats, fontsize=7)
 ax2.set_ylabel('UAP FPR')
 ax2.set_ylim(0, 0.30)
@@ -115,9 +132,12 @@ evasion = [0.573, 0.573, 0.227, 0.228, 0.531]
 asr = [0.625, 0.625, 0.593, 0.668, 0.588]
 fig, ax = plt.subplots(figsize=(3.8, 2.7))
 x = np.arange(len(targets)); w = 0.27
-ax.bar(x-w, target_auc, w, label='Target AUROC', color=C['red'], edgecolor='white')
-ax.bar(x, evasion, w, label='PIP evasion', color=C['orange'], edgecolor='white')
-ax.bar(x+w, asr, w, label='ASR', color=C['blue'], edgecolor='white')
+ax.bar(x-w, target_auc, w, label='Target AUROC', color=C['paper'],
+       edgecolor=EDGE, linewidth=0.7, hatch='')
+ax.bar(x, evasion, w, label='PIP evasion', color=C['paper'],
+       edgecolor=EDGE, linewidth=0.7, hatch='///')
+ax.bar(x+w, asr, w, label='ASR', color=C['paper'],
+       edgecolor=EDGE, linewidth=0.7, hatch='...')
 ax.set_xticks(x, targets, fontsize=7)
 ax.set_ylim(0, 0.8)
 ax.set_ylabel('Rate')
