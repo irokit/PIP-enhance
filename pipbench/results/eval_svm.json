@@ -1,0 +1,217 @@
+{
+  "config": {
+    "train_features": "pip/prelim/data_5000/features/pgd",
+    "train_meta": "pip/prelim/data_5000/feature_meta.json",
+    "test_features": [
+      "pgd=pip/prelim/data_5000/features/pgd:pip/prelim/data_5000/feature_meta.json",
+      "cw=pip/prelim/data_cross_attack_5000/features/cw:pip/prelim/data_cross_attack_5000/feature_meta.json",
+      "autoattack=pip/prelim/data_new_attacks_5000/features/autoattack:pip/prelim/data_new_attacks_5000/feature_meta.json",
+      "uap=pip/prelim/data_new_attacks_5000/features/uap:pip/prelim/data_new_attacks_5000/feature_meta.json"
+    ],
+    "methods": [
+      "PIP_attention",
+      "Visual_hidden",
+      "Last_token_hidden",
+      "All_fusion"
+    ],
+    "C": 10.0,
+    "pca_dims": 256,
+    "target_tpr": 0.95,
+    "out": "pipbench/results/eval_svm.json",
+    "cmd": "eval"
+  },
+  "results": [
+    {
+      "method": "PIP_attention",
+      "attack": "pgd",
+      "AUROC": 0.992202,
+      "AUCPR": 0.9927981293208015,
+      "TPR@1%FPR": 0.915,
+      "FPR@95%TPR": 0.032,
+      "n": 2000,
+      "TPR@thr": 0.945,
+      "FPR@thr": 0.027,
+      "Precision@ratio": 0.7777777777777778
+    },
+    {
+      "method": "PIP_attention",
+      "attack": "cw",
+      "AUROC": 0.9610799999999999,
+      "AUCPR": 0.9655128779259914,
+      "TPR@1%FPR": 0.688,
+      "FPR@95%TPR": 0.232,
+      "n": 2000,
+      "TPR@thr": 0.777,
+      "FPR@thr": 0.027,
+      "Precision@ratio": 0.7421203438395415
+    },
+    {
+      "method": "PIP_attention",
+      "attack": "autoattack",
+      "AUROC": 0.9953240094616075,
+      "AUCPR": 0.9957915142817014,
+      "TPR@1%FPR": 0.946611909650924,
+      "FPR@95%TPR": 0.012320328542094456,
+      "n": 1948,
+      "TPR@thr": 0.9661190965092402,
+      "FPR@thr": 0.02566735112936345,
+      "Precision@ratio": 0.7900923593618808
+    },
+    {
+      "method": "PIP_attention",
+      "attack": "uap",
+      "AUROC": 0.9432672482491389,
+      "AUCPR": 0.9452626878998498,
+      "TPR@1%FPR": 0.5215605749486653,
+      "FPR@95%TPR": 0.29671457905544146,
+      "n": 1948,
+      "TPR@thr": 0.648870636550308,
+      "FPR@thr": 0.02566735112936345,
+      "Precision@ratio": 0.7165532879818595
+    },
+    {
+      "method": "Visual_hidden",
+      "attack": "pgd",
+      "AUROC": 0.995271,
+      "AUCPR": 0.9955091706435037,
+      "TPR@1%FPR": 0.928,
+      "FPR@95%TPR": 0.023,
+      "n": 2000,
+      "TPR@thr": 0.964,
+      "FPR@thr": 0.03,
+      "Precision@ratio": 0.7626582278481012
+    },
+    {
+      "method": "Visual_hidden",
+      "attack": "cw",
+      "AUROC": 0.9518460000000001,
+      "AUCPR": 0.9595357159257922,
+      "TPR@1%FPR": 0.671,
+      "FPR@95%TPR": 0.27,
+      "n": 2000,
+      "TPR@thr": 0.752,
+      "FPR@thr": 0.03,
+      "Precision@ratio": 0.714828897338403
+    },
+    {
+      "method": "Visual_hidden",
+      "attack": "autoattack",
+      "AUROC": 0.9977790099043299,
+      "AUCPR": 0.9979504795491279,
+      "TPR@1%FPR": 0.9609856262833676,
+      "FPR@95%TPR": 0.007186858316221766,
+      "n": 1948,
+      "TPR@thr": 0.9856262833675564,
+      "FPR@thr": 0.029774127310061602,
+      "Precision@ratio": 0.768
+    },
+    {
+      "method": "Visual_hidden",
+      "attack": "uap",
+      "AUROC": 0.9202235536684811,
+      "AUCPR": 0.9260996415964579,
+      "TPR@1%FPR": 0.43121149897330596,
+      "FPR@95%TPR": 0.4271047227926078,
+      "n": 1948,
+      "TPR@thr": 0.5749486652977412,
+      "FPR@thr": 0.029774127310061602,
+      "Precision@ratio": 0.6588235294117647
+    },
+    {
+      "method": "Last_token_hidden",
+      "attack": "pgd",
+      "AUROC": 0.99282,
+      "AUCPR": 0.9938235698565427,
+      "TPR@1%FPR": 0.914,
+      "FPR@95%TPR": 0.024,
+      "n": 2000,
+      "TPR@thr": 0.941,
+      "FPR@thr": 0.021,
+      "Precision@ratio": 0.8175499565595135
+    },
+    {
+      "method": "Last_token_hidden",
+      "attack": "cw",
+      "AUROC": 0.9604360000000001,
+      "AUCPR": 0.9659265662891044,
+      "TPR@1%FPR": 0.698,
+      "FPR@95%TPR": 0.251,
+      "n": 2000,
+      "TPR@thr": 0.763,
+      "FPR@thr": 0.021,
+      "Precision@ratio": 0.7841726618705036
+    },
+    {
+      "method": "Last_token_hidden",
+      "attack": "autoattack",
+      "AUROC": 0.9966648255041763,
+      "AUCPR": 0.9969645811327751,
+      "TPR@1%FPR": 0.944558521560575,
+      "FPR@95%TPR": 0.01026694045174538,
+      "n": 1948,
+      "TPR@thr": 0.971252566735113,
+      "FPR@thr": 0.021560574948665298,
+      "Precision@ratio": 0.8183391003460208
+    },
+    {
+      "method": "Last_token_hidden",
+      "attack": "uap",
+      "AUROC": 0.9253960256188625,
+      "AUCPR": 0.9295435957838399,
+      "TPR@1%FPR": 0.3932238193018481,
+      "FPR@95%TPR": 0.4075975359342916,
+      "n": 1948,
+      "TPR@thr": 0.5513347022587269,
+      "FPR@thr": 0.021560574948665298,
+      "Precision@ratio": 0.7188755020080321
+    },
+    {
+      "method": "All_fusion",
+      "attack": "pgd",
+      "AUROC": 0.993322,
+      "AUCPR": 0.9941320984576796,
+      "TPR@1%FPR": 0.889,
+      "FPR@95%TPR": 0.022,
+      "n": 2000,
+      "TPR@thr": 0.96,
+      "FPR@thr": 0.025,
+      "Precision@ratio": 0.7933884297520661
+    },
+    {
+      "method": "All_fusion",
+      "attack": "cw",
+      "AUROC": 0.961735,
+      "AUCPR": 0.966735504605121,
+      "TPR@1%FPR": 0.638,
+      "FPR@95%TPR": 0.199,
+      "n": 2000,
+      "TPR@thr": 0.794,
+      "FPR@thr": 0.025,
+      "Precision@ratio": 0.7605363984674329
+    },
+    {
+      "method": "All_fusion",
+      "attack": "autoattack",
+      "AUROC": 0.9961809933001362,
+      "AUCPR": 0.9966875104871428,
+      "TPR@1%FPR": 0.9394250513347022,
+      "FPR@95%TPR": 0.012320328542094456,
+      "n": 1948,
+      "TPR@thr": 0.9774127310061602,
+      "FPR@thr": 0.022587268993839837,
+      "Precision@ratio": 0.8122866894197952
+    },
+    {
+      "method": "All_fusion",
+      "attack": "uap",
+      "AUROC": 0.9498079428593112,
+      "AUCPR": 0.9523893291336822,
+      "TPR@1%FPR": 0.48459958932238195,
+      "FPR@95%TPR": 0.23100616016427106,
+      "n": 1948,
+      "TPR@thr": 0.6971252566735113,
+      "FPR@thr": 0.022587268993839837,
+      "Precision@ratio": 0.7552836484983315
+    }
+  ]
+}

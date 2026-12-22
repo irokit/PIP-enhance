@@ -7,7 +7,7 @@ report   : aggregate all existing experiment artifacts into tables/figures
 eval     : train/evaluate SVM detectors on cached features
 attack    : generate adaptive / qava-like attacks
 audit     : causal Q-Former patching audit
-qicd      : train/evaluate Q-space counterfactual detector
+multiattack : evaluate the multi-attack training grid
 smoke     : run a fast CPU-only sanity check
 """
 import argparse
@@ -39,9 +39,9 @@ def cmd_audit(args):
     return run(args)
 
 
-def cmd_qicd(args):
-    from pipbench.scripts import qicd_counterfactual as mod
-    return mod.main(args)
+def cmd_multiattack(args):
+    from pipbench.scripts.evaluate_extended_training_grid import main as run
+    return run(args)
 
 
 def cmd_smoke(args):
@@ -91,21 +91,8 @@ def build_parser():
     au.add_argument("--out", required=True)
     au.set_defaults(func=cmd_audit)
 
-    q = sub.add_parser("qicd", help="train/evaluate Q-space counterfactual detector")
-    q.add_argument("--train-tokens", default="pipbench/results/q_tokens_pgd_train260")
-    q.add_argument("--test-tokens", default="pipbench/results/q_tokens_pgd_val100")
-    q.add_argument("--out", default="pipbench/results/qicd_counterfactual")
-    q.add_argument("--epochs", type=int, default=60)
-    q.add_argument("--lr", type=float, default=1e-3)
-    q.add_argument("--hidden", type=int, default=256)
-    q.add_argument("--seed", type=int, default=42)
-    q.add_argument("--lam-consistency", type=float, default=1.0)
-    q.add_argument("--lam-alignment", type=float, default=1.0)
-    q.add_argument("--device", default="cpu")
-    q.add_argument("--no-controls", action="store_true")
-    q.add_argument("--pure-classifier", action="store_true",
-                   help="disable counterfactual consistency/alignment losses")
-    q.set_defaults(func=cmd_qicd)
+    ma = sub.add_parser("multiattack", help="evaluate multi-attack training grid")
+    ma.set_defaults(func=cmd_multiattack)
 
     s = sub.add_parser("smoke", help="CPU-only smoke test of result aggregation")
     s.add_argument("--out-dir", default="pipbench/results/smoke")

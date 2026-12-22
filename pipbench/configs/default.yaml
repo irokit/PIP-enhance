@@ -13,16 +13,6 @@ detector:
     pca_dims: 256
     target_tpr: 0.95
 
-qicd:
-  train_tokens: pipbench/results/q_tokens_pgd_train260
-  test_tokens: pipbench/results/q_tokens_pgd_val100
-  epochs: 60
-  lr: 0.001
-  hidden: 256
-  lam_consistency: 1.0
-  lam_alignment: 1.0
-  seed: 42
-
 attacks:
   adaptive:
     eps255: [4, 8, 12]

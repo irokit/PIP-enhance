@@ -19,3 +19,17 @@ pip/.git-legacy-backup/
 coco_images/
 pip/prelim/data/
 pip/prelim/annotation/
+
+# Archived exploratory scripts/results are kept outside the repository.
+# Keep only the concise result snapshots under pipbench/results/extension_experiments/kept/.
+pipbench/results/
+!pipbench/results/qpatch_flan_t5_xl_100/
+!pipbench/results/extension_experiments/
+pipbench/results/extension_experiments/*/
+!pipbench/results/extension_experiments/kept/
+!pipbench/results/flan_t5_xl_detectors_metrics/
+!pipbench/results/flan_t5_xl_detectors_multiattn_metrics/
+pipbench/results/flan_t5_xl_detectors_metrics/*.pkl
+pipbench/results/flan_t5_xl_detectors_multiattn_metrics/*.pkl
+*.pid
+PAPER_DRAFT.before_restructure.bak

@@ -1,0 +1,166 @@
+{
+  "flan_cross_attention": {
+    "train_shape": [
+      600,
+      24576
+    ],
+    "threshold": "tpr95",
+    "tests": {
+      "main": {
+        "AUROC": 0.938,
+        "AUCPR": 0.9431,
+        "TPR": 0.9,
+        "FPR": 0.11,
+        "precision_ratio": 0.45,
+        "F1_ratio": 0.6
+      },
+      "cw": {
+        "AUROC": 0.8811,
+        "AUCPR": 0.8937,
+        "TPR": 0.7975,
+        "FPR": 0.1725,
+        "precision_ratio": 0.3162,
+        "F1_ratio": 0.4528
+      },
+      "autoattack": {
+        "AUROC": 0.9605,
+        "AUCPR": 0.9638,
+        "TPR": 0.9388,
+        "FPR": 0.1122,
+        "precision_ratio": 0.4554,
+        "F1_ratio": 0.6133
+      },
+      "uap": {
+        "AUROC": 0.8755,
+        "AUCPR": 0.8614,
+        "TPR": 0.7347,
+        "FPR": 0.1122,
+        "precision_ratio": 0.3956,
+        "F1_ratio": 0.5143
+      }
+    }
+  },
+  "flan_visual_hidden": {
+    "train_shape": [
+      600,
+      768
+    ],
+    "threshold": "tpr95",
+    "tests": {
+      "main": {
+        "AUROC": 0.9345,
+        "AUCPR": 0.9413,
+        "TPR": 0.86,
+        "FPR": 0.15,
+        "precision_ratio": 0.3644,
+        "F1_ratio": 0.5119
+      },
+      "cw": {
+        "AUROC": 0.8654,
+        "AUCPR": 0.8793,
+        "TPR": 0.755,
+        "FPR": 0.1675,
+        "precision_ratio": 0.3107,
+        "F1_ratio": 0.4402
+      },
+      "autoattack": {
+        "AUROC": 0.9691,
+        "AUCPR": 0.972,
+        "TPR": 0.9388,
+        "FPR": 0.1429,
+        "precision_ratio": 0.3966,
+        "F1_ratio": 0.5576
+      },
+      "uap": {
+        "AUROC": 0.7883,
+        "AUCPR": 0.8045,
+        "TPR": 0.602,
+        "FPR": 0.1429,
+        "precision_ratio": 0.2965,
+        "F1_ratio": 0.3973
+      }
+    }
+  },
+  "flan_q_proj_last": {
+    "train_shape": [
+      600,
+      2048
+    ],
+    "threshold": "tpr95",
+    "tests": {
+      "main": {
+        "AUROC": 0.9173,
+        "AUCPR": 0.927,
+        "TPR": 0.89,
+        "FPR": 0.27,
+        "precision_ratio": 0.2479,
+        "F1_ratio": 0.3878
+      },
+      "cw": {
+        "AUROC": 0.8411,
+        "AUCPR": 0.8596,
+        "TPR": 0.7825,
+        "FPR": 0.3025,
+        "precision_ratio": 0.2055,
+        "F1_ratio": 0.3255
+      },
+      "autoattack": {
+        "AUROC": 0.9595,
+        "AUCPR": 0.9632,
+        "TPR": 0.9592,
+        "FPR": 0.2653,
+        "precision_ratio": 0.2655,
+        "F1_ratio": 0.4159
+      },
+      "uap": {
+        "AUROC": 0.7377,
+        "AUCPR": 0.742,
+        "TPR": 0.5918,
+        "FPR": 0.2653,
+        "precision_ratio": 0.1824,
+        "F1_ratio": 0.2788
+      }
+    }
+  },
+  "flan_vision_encoder_hidden": {
+    "train_shape": [
+      600,
+      1408
+    ],
+    "threshold": "tpr95",
+    "tests": {
+      "main": {
+        "AUROC": 0.9967,
+        "AUCPR": 0.9967,
+        "TPR": 0.92,
+        "FPR": 0.01,
+        "precision_ratio": 0.902,
+        "F1_ratio": 0.9109
+      },
+      "cw": {
+        "AUROC": 0.9824,
+        "AUCPR": 0.9861,
+        "TPR": 0.77,
+        "FPR": 0.0025,
+        "precision_ratio": 0.9686,
+        "F1_ratio": 0.8579
+      },
+      "autoattack": {
+        "AUROC": 0.9984,
+        "AUCPR": 0.9985,
+        "TPR": 0.949,
+        "FPR": 0.0,
+        "precision_ratio": 1.0,
+        "F1_ratio": 0.9738
+      },
+      "uap": {
+        "AUROC": 0.9198,
+        "AUCPR": 0.9271,
+        "TPR": 0.3061,
+        "FPR": 0.0,
+        "precision_ratio": 1.0,
+        "F1_ratio": 0.4687
+      }
+    }
+  }
+}

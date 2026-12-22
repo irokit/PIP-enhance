@@ -366,7 +366,7 @@ InstructBLIP-Flan-T5-XL 与 Vicuna-7B 共用 ViT 视觉编码器和 Q-Former，�
 | PGD+CW-2x | AutoAttack | 0.9957 | 0.9641 | 0.0144 | 0.8703 |
 | PGD+CW-2x | UAP | 0.9815 | 0.8244 | 0.0144 | 0.8515 |
 
-完整 CSV 与 JSON 文件见 `pipbench/results/extension_experiments/extended_training_grid/`，其中包含 f1opt 阈值与 All_fusion 配置。
+完整 CSV 与 JSON 文件见 `pipbench/results/extension_experiments/kept/extended_training_grid/`，其中包含 f1opt 阈值与 All_fusion 配置。
 
 ### A.2 AutoAttack/UAP 及四类攻击联合训练完整结果
 
@@ -391,7 +391,7 @@ InstructBLIP-Flan-T5-XL 与 Vicuna-7B 共用 ViT 视觉编码器和 Q-Former，�
 | PGD+CW+AutoAttack+UAP | AutoAttack | 0.9977 | 0.9692 | 0.0082 | 0.9219 |
 | PGD+CW+AutoAttack+UAP | UAP | 0.9927 | 0.8830 | 0.0082 | 0.9149 |
 
-完整文件见 `pipbench/results/extension_experiments/four_attack_training_grid/`。
+完整文件见 `pipbench/results/extension_experiments/kept/four_attack_training_grid/`。
 
 ### A.3 Flan-T5-XL 跨模型完整结果
 
