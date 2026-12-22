@@ -169,7 +169,7 @@ AutoAttack 是面向本项目的简化实现，不等同于官方 AutoAttack 完
 
 ### 5.2 单攻击训练的跨攻击缺口（RQ1）
 
-在 5000 图像规模上，PGD 训练的 PIP Attention detector 在不同攻击上的 AUROC 如下：
+在 5000 图像规模上，PGD 训练的 PIP Attention detector 在不同攻击上的 AUROC 如下。图 1 将阈值无关排序质量和固定阈值指标分开呈现，以突出 C&W 与 UAP 上的跨攻击缺口。
 
 | 测试攻击 | AUROC |
 |---|---:|
@@ -177,6 +177,8 @@ AutoAttack 是面向本项目的简化实现，不等同于官方 AutoAttack 完
 | C&W | 0.9611 |
 | AutoAttack | 0.9953 |
 | UAP | 0.9433 |
+
+![图 1：PGD 训练 detector 的跨攻击 AUROC。虚线为 0.95 参考线；UAP 和 C&W 明显低于 PGD/AutoAttack。](pipbench/figures/fig1_cross_attack_gap.png)
 
 PGD 和 AutoAttack 上检测接近饱和，C&W 与 UAP 明显更难。尤其在 UAP 上，固定阈值下 TPR 约 0.48–0.65，说明单攻击训练存在跨攻击缺口。
 
@@ -187,6 +189,8 @@ PGD 和 AutoAttack 上检测接近饱和，C&W 与 UAP 明显更难。尤其在 
 表 1 汇总不同训练条件下 UAP 检测的关键指标。完整四攻击网格见附录 A.1。
 
 **表 1：不同训练条件下的 UAP 检测结果（PIP Attention，tpr95）**
+
+> 科研制表版见 `pipbench/figures/table1_training_conditions.png`；图 2 提供对应的可视化摘要。
 
 | 训练条件 | AUROC | TPR | FPR | P@10:1 |
 |---|---:|---:|---:|---:|
@@ -199,6 +203,8 @@ PGD 和 AutoAttack 上检测接近饱和，C&W 与 UAP 明显更难。尤其在 
 | 四类攻击联合 | 0.9927 | 0.8830 | 0.0082 | 0.9149 |
 
 PGD+CW 将 UAP AUROC 从 0.9433 提升至 0.9805，TPR 从 0.6478 提升至 0.8029，FPR 从 0.0257 降至 0.0113。`PGD+CW-equal` 将总训练量压到与单攻击相同，UAP AUROC 降至 0.9706，FPR 升至 0.0298。`PGD+CW-2x` 只增加 C&W 样本，UAP AUROC 为 0.9815，比标准 PGD+CW 高 0.0010。
+
+![图 2：不同训练条件下的 UAP 检测：(a) AUROC 排序质量；(b) tpr95 固定阈值下 TPR–FPR 权衡。样本量相同但覆盖不同的 PGD+CW-equal 明显弱于 PGD+CW-2x，说明主要收益来自攻击覆盖而非单纯增加同类样本。](pipbench/figures/fig2_training_conditions.png)
 
 因此，增加 C&W 样本数量带来的增益很小；把总量压到和单攻击相同时，性能会下降。主要收益来自攻击覆盖，而不是简单堆样本。需要补充的是，C&W-only 的 UAP TPR 更高，但 FPR 也更高，说明单看 TPR 或 AUROC 都不足以判断部署效果。
 
@@ -244,6 +250,8 @@ InstructBLIP-Flan-T5-XL 与 Vicuna-7B 共用 ViT 视觉编码器和 Q-Former，�
 
 **表 3：Flan-T5-XL 上 UAP 检测的关键指标**
 
+> 图 3 以分组柱状图展示同一结果，便于比较“召回提升”与“固定阈值 FPR 上升”这两个同时出现的效应。
+
 | 特征 | 训练 | AUROC | TPR | FPR | P@10:1 |
 |---|---|---:|---:|---:|---:|
 | Cross-attention | PGD-only | 0.8755 | 0.7347 | 0.1122 | 0.3956 |
@@ -254,6 +262,8 @@ InstructBLIP-Flan-T5-XL 与 Vicuna-7B 共用 ViT 视觉编码器和 Q-Former，�
 | Q projection last | 多攻击联合 | 0.7748 | 0.6633 | 0.2347 | 0.2203 |
 | Vision encoder hidden | PGD-only | 0.9198 | 0.3061 | 0.0000 | 1.0000 |
 | Vision encoder hidden | 多攻击联合 | 0.9569 | 0.4082 | 0.0000 | 1.0000 |
+
+![图 3：Flan-T5-XL 上多攻击训练对 UAP 检测的影响。四种特征的 TPR 均提升，但 cross-attention 与 Q-Former visual hidden 的固定阈值 FPR 也上升，说明跨模型迁移时不能照搬阈值。](pipbench/figures/fig3_flan_cross_model.png)
 
 多攻击联合训练提高了四种特征在 UAP 上的 TPR：cross-attention 从 0.7347 升至 0.8061，Q-Former visual hidden 从 0.6020 升至 0.6531，vision encoder hidden 从 0.3061 升至 0.4082。代价是统一阈值下 FPR 上升，例如 cross-attention 从 0.1122 升至 0.2143。因此，多攻击训练的召回收益可以迁移到另一种 LLM 后端，但阈值必须按模型和部署场景重新校准。
 
@@ -268,6 +278,8 @@ InstructBLIP-Flan-T5-XL 与 Vicuna-7B 共用 ViT 视觉编码器和 Q-Former，�
 | visual_hidden | 1 | 0.156 / 0.146 / 0.150 | 0.593 | 0.227 |
 | last_token_hidden | 1 | 0.420 / 0.395 / 0.374 | 0.668 | 0.228 |
 | joint | 1 | attention 0.356 / 0.379 / 0.352 | 0.588 | 0.531 |
+
+![图 4：detector-aware 白盒攻击下的目标 detector AUROC、PIP evasion 与 ASR。PIP Attention 在受攻击后 AUROC 降至约 0.34，同时 evasion 接近 0.57。](pipbench/figures/fig4_adaptive_attack.png)
 
 在本文测试的 threat model 中，detector margin 可被白盒攻击压低。PIP Attention 的 AUROC 降到约 0.32–0.36，平均 evasion 约 0.57。多攻击联合训练改善了非自适应攻击下的泛化；面对知道 detector 的白盒攻击，检测器仍表现出明显脆弱性。
 

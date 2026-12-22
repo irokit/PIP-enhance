@@ -1,0 +1,156 @@
+from pathlib import Path
+import numpy as np
+import matplotlib as mpl
+mpl.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+OUT = Path('pipbench/figures')
+OUT.mkdir(parents=True, exist_ok=True)
+
+# Nature-style scientific palette / typography
+mpl.rcParams.update({
+    'font.family': 'DejaVu Sans',
+    'font.size': 8,
+    'axes.titlesize': 9,
+    'axes.labelsize': 8,
+    'xtick.labelsize': 7.5,
+    'ytick.labelsize': 7.5,
+    'legend.fontsize': 7,
+    'figure.dpi': 300,
+    'savefig.dpi': 300,
+    'savefig.bbox': 'tight',
+    'savefig.pad_inches': 0.04,
+    'axes.linewidth': 0.8,
+    'axes.spines.top': False,
+    'axes.spines.right': False,
+})
+C = {
+    'blue': '#2A6FBB', 'orange': '#E68619', 'green': '#3B8C6D',
+    'red': '#C43C39', 'purple': '#7B5EA7', 'gray': '#777777', 'light': '#B7C6D9',
+}
+
+# ---------- Fig. 1: RQ1 cross-attack gap ----------
+attacks = ['PGD', 'C&W', 'AutoAttack', 'UAP']
+auroc = [0.9922, 0.9611, 0.9953, 0.9433]
+fig, ax = plt.subplots(figsize=(3.45, 2.15))
+x = np.arange(len(attacks))
+colors = [C['blue'], C['orange'], C['green'], C['red']]
+bars = ax.bar(x, auroc, width=0.58, color=colors, edgecolor='white', linewidth=0.6)
+ax.axhline(0.95, color=C['gray'], ls='--', lw=0.8, label='0.95 reference')
+ax.set_xticks(x, attacks)
+ax.set_ylim(0.90, 1.01)
+ax.set_ylabel('AUROC')
+ax.set_title('PGD-trained PIP detector: cross-attack gap')
+for b, v in zip(bars, auroc):
+    ax.text(b.get_x()+b.get_width()/2, v+0.004, f'{v:.4f}', ha='center', va='bottom', fontsize=7)
+ax.legend(frameon=False, loc='lower left')
+fig.savefig(OUT/'fig1_cross_attack_gap.png')
+plt.close(fig)
+
+# ---------- Fig. 2: attack coverage vs sample volume ----------
+conds = ['PGD', 'C&W', 'PGD+CW\nequal', 'PGD+CW', 'PGD+CW\n2x', 'AA+UAP', '4-attack\njoint']
+auc = [0.9433, 0.9826, 0.9706, 0.9805, 0.9815, 0.9945, 0.9927]
+tpr = [0.6478, 0.8912, 0.7977, 0.8029, 0.8244, 0.9425, 0.8830]
+fpr = [0.0257, 0.0390, 0.0298, 0.0113, 0.0144, 0.0226, 0.0082]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.35), gridspec_kw={'width_ratios':[1.25,1]})
+x = np.arange(len(conds))
+ax1.bar(x, auc, color=[C['light']]*7, edgecolor=C['blue'], linewidth=0.8, width=0.58)
+ax1.plot(x, auc, 'o', color=C['blue'], ms=3.5)
+ax1.set_xticks(x, conds, rotation=35, ha='right')
+ax1.set_ylim(0.93, 1.005)
+ax1.set_ylabel('UAP AUROC')
+ax1.set_title('(a) Ranking quality')
+for i, v in enumerate(auc):
+    ax1.text(i, v+0.003, f'{v:.3f}', ha='center', fontsize=6.5)
+# TPR-FPR tradeoff scatter
+ax2.scatter(fpr, tpr, s=38, c=np.arange(len(conds)), cmap='viridis', edgecolors='white', linewidths=0.5)
+for i, lab in enumerate(['PGD','CW','CW-eq','PGD+CW','CW-2x','AA+UAP','4-attack']):
+    ax2.annotate(lab, (fpr[i], tpr[i]), xytext=(3,3), textcoords='offset points', fontsize=6.5)
+ax2.set_xlabel('FPR (tpr95)')
+ax2.set_ylabel('TPR (tpr95)')
+ax2.set_xlim(0.0, 0.045)
+ax2.set_ylim(0.60, 1.01)
+ax2.grid(alpha=0.2)
+ax2.set_title('(b) Fixed-threshold trade-off')
+fig.suptitle('UAP detection under different training conditions', y=1.02, fontsize=9)
+fig.savefig(OUT/'fig2_training_conditions.png')
+plt.close(fig)
+
+# ---------- Fig. 3: Flan-T5-XL cross-model grouped bars ----------
+feats = ['Cross-\nattention', 'Q-former\nvisual hidden', 'Q projection\nlast', 'Vision encoder\nhidden']
+base_tpr = [0.7347, 0.6020, 0.5918, 0.3061]
+multi_tpr = [0.8061, 0.6531, 0.6633, 0.4082]
+base_fpr = [0.1122, 0.1429, 0.2653, 0.0]
+multi_fpr = [0.2143, 0.2041, 0.2347, 0.0]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.5))
+x = np.arange(len(feats)); w = 0.36
+b1 = ax1.bar(x-w/2, base_tpr, w, label='PGD-only', color=C['light'], edgecolor=C['blue'], linewidth=0.7)
+b2 = ax1.bar(x+w/2, multi_tpr, w, label='Multi-attack', color=C['orange'], edgecolor='white', linewidth=0.6)
+ax1.set_xticks(x, feats, fontsize=7)
+ax1.set_ylabel('UAP TPR')
+ax1.set_ylim(0, 0.9)
+ax1.set_title('(a) Recall improves')
+ax1.legend(frameon=False, loc='upper right')
+for bars in (b1,b2):
+    for b in bars:
+        ax1.text(b.get_x()+b.get_width()/2, b.get_height()+0.015, f'{b.get_height():.2f}', ha='center', fontsize=6)
+b1 = ax2.bar(x-w/2, base_fpr, w, label='PGD-only', color=C['light'], edgecolor=C['blue'], linewidth=0.7)
+b2 = ax2.bar(x+w/2, multi_fpr, w, label='Multi-attack', color=C['orange'], edgecolor='white', linewidth=0.6)
+ax2.set_xticks(x, feats, fontsize=7)
+ax2.set_ylabel('UAP FPR')
+ax2.set_ylim(0, 0.30)
+ax2.set_title('(b) FPR increases under fixed threshold')
+for bars in (b1,b2):
+    for b in bars:
+        ax2.text(b.get_x()+b.get_width()/2, b.get_height()+0.007, f'{b.get_height():.2f}', ha='center', fontsize=6)
+fig.suptitle('Flan-T5-XL: multi-attack training improves recall but requires recalibration', y=1.02, fontsize=9)
+fig.savefig(OUT/'fig3_flan_cross_model.png')
+plt.close(fig)
+
+# ---------- Fig. 4: detector-aware attack robustness ----------
+targets = ['pip_att\nλ=1','pip_att\nλ=5','visual\nhidden','last token\nhidden','joint']
+target_auc = [0.345, 0.341, 0.151, 0.396, 0.362]
+evasion = [0.573, 0.573, 0.227, 0.228, 0.531]
+asr = [0.625, 0.625, 0.593, 0.668, 0.588]
+fig, ax = plt.subplots(figsize=(3.8, 2.7))
+x = np.arange(len(targets)); w = 0.27
+ax.bar(x-w, target_auc, w, label='Target AUROC', color=C['red'], edgecolor='white')
+ax.bar(x, evasion, w, label='PIP evasion', color=C['orange'], edgecolor='white')
+ax.bar(x+w, asr, w, label='ASR', color=C['blue'], edgecolor='white')
+ax.set_xticks(x, targets, fontsize=7)
+ax.set_ylim(0, 0.8)
+ax.set_ylabel('Rate')
+ax.set_title('Detector-aware white-box attack')
+ax.legend(frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.18), fontsize=6.5)
+ax.grid(axis='y', alpha=0.2)
+fig.savefig(OUT/'fig4_adaptive_attack.png')
+plt.close(fig)
+
+# ---------- Fig. 5: paper-ready table image, coverage vs sample volume ----------
+fig, ax = plt.subplots(figsize=(7.2, 2.15))
+ax.axis('off')
+col_labels = ['Training condition', 'AUROC', 'TPR', 'FPR', 'P@10:1']
+rows = [
+    ['PGD', '0.9433', '0.6478', '0.0257', '0.7162'],
+    ['C&W', '0.9826', '0.8912', '0.0390', '0.6955'],
+    ['PGD+CW-equal', '0.9706', '0.7977', '0.0298', '0.7282'],
+    ['PGD+CW', '0.9805', '0.8029', '0.0113', '0.8767'],
+    ['PGD+CW-2x', '0.9815', '0.8244', '0.0144', '0.8515'],
+    ['AutoAttack+UAP', '0.9945', '0.9425', '0.0226', '0.8067'],
+    ['4-attack joint', '0.9927', '0.8830', '0.0082', '0.9149'],
+]
+tbl = ax.table(cellText=rows, colLabels=col_labels, cellLoc='center', loc='center',
+               colWidths=[0.34,0.15,0.15,0.15,0.17])
+tbl.auto_set_font_size(False); tbl.set_fontsize(8); tbl.scale(1, 1.45)
+for (r, c), cell in tbl.get_celld().items():
+    cell.set_edgecolor('#D9D9D9'); cell.set_linewidth(0.6)
+    if r == 0:
+        cell.set_facecolor('#E8EEF5'); cell.set_text_props(weight='bold', color='#1F2D3D')
+    elif r % 2 == 0:
+        cell.set_facecolor('#F7F9FB')
+ax.set_title('Table 1 (typeset): UAP detection under different training conditions (PIP attention, tpr95)', fontsize=9, pad=12)
+fig.savefig(OUT/'table1_training_conditions.png')
+plt.close(fig)
+
+print('wrote', len(list(OUT.glob('fig*_*.png'))), 'figures and table1_training_conditions.png')
