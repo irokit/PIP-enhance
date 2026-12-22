@@ -24,6 +24,8 @@ mpl.rcParams.update({
     'axes.linewidth': 0.8,
     'axes.spines.top': False,
     'axes.spines.right': False,
+    'hatch.color': 'white',
+    'hatch.linewidth': 0.6,
 })
 # Muted, colorblind-friendly scientific palette (low saturation)
 C = {
