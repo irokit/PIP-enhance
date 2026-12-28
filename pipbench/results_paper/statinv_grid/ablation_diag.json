@@ -1,0 +1,100 @@
+{
+  "PIP_SVM_raw": {
+    "pgd": 0.9921,
+    "cw": 0.9624,
+    "uap": 0.9433,
+    "autoattack": 0.9953
+  },
+  "raw+PCA64+LR": {
+    "pgd": 0.9884,
+    "cw": 0.9579,
+    "uap": 0.9312,
+    "autoattack": 0.9933
+  },
+  "raw+PCA256+LR": {
+    "pgd": 0.9974,
+    "cw": 0.9788,
+    "uap": 0.9746,
+    "autoattack": 0.9983
+  },
+  "max": {
+    "pgd": 0.9982,
+    "cw": 0.9769,
+    "uap": 0.9705,
+    "autoattack": 0.9994
+  },
+  "mean": {
+    "pgd": 0.9984,
+    "cw": 0.9798,
+    "uap": 0.9732,
+    "autoattack": 0.999
+  },
+  "std": {
+    "pgd": 0.9979,
+    "cw": 0.9776,
+    "uap": 0.9703,
+    "autoattack": 0.9988
+  },
+  "ent": {
+    "pgd": 0.9983,
+    "cw": 0.9806,
+    "uap": 0.9728,
+    "autoattack": 0.9995
+  },
+  "no_max": {
+    "pgd": 0.9989,
+    "cw": 0.983,
+    "uap": 0.9778,
+    "autoattack": 0.9995
+  },
+  "no_mean": {
+    "pgd": 0.9987,
+    "cw": 0.9814,
+    "uap": 0.9764,
+    "autoattack": 0.9995
+  },
+  "no_std": {
+    "pgd": 0.999,
+    "cw": 0.9833,
+    "uap": 0.9787,
+    "autoattack": 0.9996
+  },
+  "no_ent": {
+    "pgd": 0.9988,
+    "cw": 0.9817,
+    "uap": 0.9778,
+    "autoattack": 0.9995
+  },
+  "full": {
+    "pgd": 0.9989,
+    "cw": 0.9829,
+    "uap": 0.9785,
+    "autoattack": 0.9996
+  },
+  "perm_test": {
+    "PIP_SVM_clean": {
+      "pgd": 0.9921,
+      "cw": 0.9624,
+      "uap": 0.9433,
+      "autoattack": 0.9953
+    },
+    "PIP_SVM_shuffled": {
+      "pgd": 0.4266,
+      "cw": 0.4637,
+      "uap": 0.4904,
+      "autoattack": 0.3991
+    },
+    "StatInv_clean": {
+      "pgd": 0.9989,
+      "cw": 0.9829,
+      "uap": 0.9785,
+      "autoattack": 0.9996
+    },
+    "StatInv_shuffled": {
+      "pgd": 0.9989,
+      "cw": 0.9829,
+      "uap": 0.9785,
+      "autoattack": 0.9996
+    }
+  }
+}

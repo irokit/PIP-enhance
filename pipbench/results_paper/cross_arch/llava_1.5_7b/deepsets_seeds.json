@@ -1,0 +1,40 @@
+{
+  "model_dir": "llava_1.5_7b",
+  "cfg": {
+    "d": 8,
+    "epochs": 10,
+    "C": 0.01
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "AUROC": 0.9933,
+      "TPR@1%FPR": 0.8848
+    },
+    {
+      "seed": 1,
+      "AUROC": 0.9901,
+      "TPR@1%FPR": 0.8736
+    },
+    {
+      "seed": 2,
+      "AUROC": 0.9896,
+      "TPR@1%FPR": 0.8476
+    }
+  ],
+  "seeds_list": [
+    0,
+    1,
+    2
+  ],
+  "AUROC_mean": 0.991,
+  "AUROC_std": 0.002,
+  "AUROC_min": 0.9896,
+  "AUROC_max": 0.9933,
+  "TPR@1%FPR_mean": 0.8687,
+  "TPR@1%FPR_std": 0.0191,
+  "StatInv_ref": {
+    "AUROC": 0.9942,
+    "TPR@1%FPR": 0.9219
+  }
+}

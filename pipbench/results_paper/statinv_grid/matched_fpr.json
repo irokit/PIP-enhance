@@ -1,0 +1,247 @@
+{
+  "n_common_test": 974,
+  "rows": [
+    {
+      "train": "PGD",
+      "test": "pgd",
+      "PIP_AUROC": 0.9921,
+      "StatInv_AUROC": 0.999,
+      "PIP_TPR@1%FPR": 0.9076,
+      "StatInv_TPR@1%FPR": 0.9846,
+      "PIP_TPR@2%FPR": 0.9363,
+      "StatInv_TPR@2%FPR": 0.9867
+    },
+    {
+      "train": "PGD",
+      "test": "cw",
+      "PIP_AUROC": 0.9624,
+      "StatInv_AUROC": 0.9833,
+      "PIP_TPR@1%FPR": 0.6797,
+      "StatInv_TPR@1%FPR": 0.846,
+      "PIP_TPR@2%FPR": 0.7628,
+      "StatInv_TPR@2%FPR": 0.8593
+    },
+    {
+      "train": "PGD",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9953,
+      "StatInv_AUROC": 0.9996,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9949,
+      "PIP_TPR@2%FPR": 0.962,
+      "StatInv_TPR@2%FPR": 0.9949
+    },
+    {
+      "train": "PGD",
+      "test": "uap",
+      "PIP_AUROC": 0.9433,
+      "StatInv_AUROC": 0.9787,
+      "PIP_TPR@1%FPR": 0.5216,
+      "StatInv_TPR@1%FPR": 0.7618,
+      "PIP_TPR@2%FPR": 0.614,
+      "StatInv_TPR@2%FPR": 0.8018
+    },
+    {
+      "train": "PGD+CW",
+      "test": "pgd",
+      "PIP_AUROC": 0.9957,
+      "StatInv_AUROC": 0.9976,
+      "PIP_TPR@1%FPR": 0.9405,
+      "StatInv_TPR@1%FPR": 0.9733,
+      "PIP_TPR@2%FPR": 0.9579,
+      "StatInv_TPR@2%FPR": 0.9805
+    },
+    {
+      "train": "PGD+CW",
+      "test": "cw",
+      "PIP_AUROC": 0.987,
+      "StatInv_AUROC": 0.9928,
+      "PIP_TPR@1%FPR": 0.8891,
+      "StatInv_TPR@1%FPR": 0.9148,
+      "PIP_TPR@2%FPR": 0.9097,
+      "StatInv_TPR@2%FPR": 0.9405
+    },
+    {
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9969,
+      "StatInv_AUROC": 0.999,
+      "PIP_TPR@1%FPR": 0.9661,
+      "StatInv_TPR@1%FPR": 0.9877,
+      "PIP_TPR@2%FPR": 0.9784,
+      "StatInv_TPR@2%FPR": 0.9938
+    },
+    {
+      "train": "PGD+CW",
+      "test": "uap",
+      "PIP_AUROC": 0.9805,
+      "StatInv_AUROC": 0.9889,
+      "PIP_TPR@1%FPR": 0.7988,
+      "StatInv_TPR@1%FPR": 0.8686,
+      "PIP_TPR@2%FPR": 0.8409,
+      "StatInv_TPR@2%FPR": 0.9127
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "PIP_AUROC": 0.9965,
+      "StatInv_AUROC": 0.998,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9723,
+      "PIP_TPR@2%FPR": 0.9651,
+      "StatInv_TPR@2%FPR": 0.9836
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "PIP_AUROC": 0.9873,
+      "StatInv_AUROC": 0.9933,
+      "PIP_TPR@1%FPR": 0.8809,
+      "StatInv_TPR@1%FPR": 0.9179,
+      "PIP_TPR@2%FPR": 0.9127,
+      "StatInv_TPR@2%FPR": 0.9384
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9977,
+      "StatInv_AUROC": 0.9995,
+      "PIP_TPR@1%FPR": 0.9713,
+      "StatInv_TPR@1%FPR": 0.9908,
+      "PIP_TPR@2%FPR": 0.9795,
+      "StatInv_TPR@2%FPR": 0.9938
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "PIP_AUROC": 0.9927,
+      "StatInv_AUROC": 0.9968,
+      "PIP_TPR@1%FPR": 0.8984,
+      "StatInv_TPR@1%FPR": 0.9497,
+      "PIP_TPR@2%FPR": 0.9302,
+      "StatInv_TPR@2%FPR": 0.9682
+    }
+  ],
+  "rows_four": [
+    {
+      "train": "PGD",
+      "test": "pgd",
+      "PIP_AUROC": 0.9921,
+      "StatInv_AUROC": 0.9989,
+      "PIP_TPR@1%FPR": 0.9076,
+      "StatInv_TPR@1%FPR": 0.9836,
+      "PIP_TPR@2%FPR": 0.9363,
+      "StatInv_TPR@2%FPR": 0.9867
+    },
+    {
+      "train": "PGD",
+      "test": "cw",
+      "PIP_AUROC": 0.9624,
+      "StatInv_AUROC": 0.9829,
+      "PIP_TPR@1%FPR": 0.6797,
+      "StatInv_TPR@1%FPR": 0.8357,
+      "PIP_TPR@2%FPR": 0.7628,
+      "StatInv_TPR@2%FPR": 0.8665
+    },
+    {
+      "train": "PGD",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9953,
+      "StatInv_AUROC": 0.9996,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9949,
+      "PIP_TPR@2%FPR": 0.962,
+      "StatInv_TPR@2%FPR": 0.9949
+    },
+    {
+      "train": "PGD",
+      "test": "uap",
+      "PIP_AUROC": 0.9433,
+      "StatInv_AUROC": 0.9785,
+      "PIP_TPR@1%FPR": 0.5216,
+      "StatInv_TPR@1%FPR": 0.7474,
+      "PIP_TPR@2%FPR": 0.614,
+      "StatInv_TPR@2%FPR": 0.8131
+    },
+    {
+      "train": "PGD+CW",
+      "test": "pgd",
+      "PIP_AUROC": 0.9957,
+      "StatInv_AUROC": 0.9976,
+      "PIP_TPR@1%FPR": 0.9405,
+      "StatInv_TPR@1%FPR": 0.9661,
+      "PIP_TPR@2%FPR": 0.9579,
+      "StatInv_TPR@2%FPR": 0.9784
+    },
+    {
+      "train": "PGD+CW",
+      "test": "cw",
+      "PIP_AUROC": 0.987,
+      "StatInv_AUROC": 0.9926,
+      "PIP_TPR@1%FPR": 0.8891,
+      "StatInv_TPR@1%FPR": 0.9014,
+      "PIP_TPR@2%FPR": 0.9097,
+      "StatInv_TPR@2%FPR": 0.9384
+    },
+    {
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9969,
+      "StatInv_AUROC": 0.999,
+      "PIP_TPR@1%FPR": 0.9661,
+      "StatInv_TPR@1%FPR": 0.9836,
+      "PIP_TPR@2%FPR": 0.9784,
+      "StatInv_TPR@2%FPR": 0.9928
+    },
+    {
+      "train": "PGD+CW",
+      "test": "uap",
+      "PIP_AUROC": 0.9805,
+      "StatInv_AUROC": 0.9886,
+      "PIP_TPR@1%FPR": 0.7988,
+      "StatInv_TPR@1%FPR": 0.8583,
+      "PIP_TPR@2%FPR": 0.8409,
+      "StatInv_TPR@2%FPR": 0.9076
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "PIP_AUROC": 0.9965,
+      "StatInv_AUROC": 0.998,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9692,
+      "PIP_TPR@2%FPR": 0.9651,
+      "StatInv_TPR@2%FPR": 0.9846
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "PIP_AUROC": 0.9873,
+      "StatInv_AUROC": 0.9931,
+      "PIP_TPR@1%FPR": 0.8809,
+      "StatInv_TPR@1%FPR": 0.9127,
+      "PIP_TPR@2%FPR": 0.9127,
+      "StatInv_TPR@2%FPR": 0.9384
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9977,
+      "StatInv_AUROC": 0.9994,
+      "PIP_TPR@1%FPR": 0.9713,
+      "StatInv_TPR@1%FPR": 0.9908,
+      "PIP_TPR@2%FPR": 0.9795,
+      "StatInv_TPR@2%FPR": 0.9938
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "PIP_AUROC": 0.9927,
+      "StatInv_AUROC": 0.9966,
+      "PIP_TPR@1%FPR": 0.8984,
+      "StatInv_TPR@1%FPR": 0.9517,
+      "PIP_TPR@2%FPR": 0.9302,
+      "StatInv_TPR@2%FPR": 0.9671
+    }
+  ]
+}

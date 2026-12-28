@@ -1,0 +1,22 @@
+{
+  "model_dir": "internvl35_4b",
+  "feature_suffix": "own",
+  "shuffle_seed": 42,
+  "n_test": 195,
+  "PIP-SVM": {
+    "clean": 0.9956,
+    "shuffled": 0.8367
+  },
+  "raw+PCA+LR": {
+    "clean": 0.9967,
+    "shuffled": 0.828
+  },
+  "StatInv": {
+    "clean": 0.9992,
+    "shuffled": 0.9992
+  },
+  "mean-only": {
+    "clean": 0.9917,
+    "shuffled": 0.9917
+  }
+}

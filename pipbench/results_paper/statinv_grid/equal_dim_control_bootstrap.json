@@ -1,0 +1,140 @@
+{
+  "n_common_test": 974,
+  "nboot": 1000,
+  "control_pca3072": {
+    "pgd": {
+      "PIP_SVM": 0.9921,
+      "raw_PCA3072_LR": 0.9979,
+      "StatInv_3stat": 0.999,
+      "StatInv_4stat": 0.9989,
+      "raw_PCA3072_LR_shuffled": 0.404,
+      "ci_stat3_minus_pca3072": [
+        -0.0002,
+        0.0029
+      ],
+      "ci_stat3_minus_pip": [
+        0.0043,
+        0.0099
+      ],
+      "ci_stat3_minus_stat4": [
+        -0.0001,
+        0.0001
+      ]
+    },
+    "cw": {
+      "PIP_SVM": 0.9624,
+      "raw_PCA3072_LR": 0.9881,
+      "StatInv_3stat": 0.9833,
+      "StatInv_4stat": 0.9829,
+      "raw_PCA3072_LR_shuffled": 0.4031,
+      "ci_stat3_minus_pca3072": [
+        -0.0089,
+        -0.0005
+      ],
+      "ci_stat3_minus_pip": [
+        0.0153,
+        0.0269
+      ],
+      "ci_stat3_minus_stat4": [
+        -0.0,
+        0.001
+      ]
+    },
+    "uap": {
+      "PIP_SVM": 0.9433,
+      "raw_PCA3072_LR": 0.9844,
+      "StatInv_3stat": 0.9787,
+      "StatInv_4stat": 0.9785,
+      "raw_PCA3072_LR_shuffled": 0.4202,
+      "ci_stat3_minus_pca3072": [
+        -0.0104,
+        -0.0011
+      ],
+      "ci_stat3_minus_pip": [
+        0.0286,
+        0.0428
+      ],
+      "ci_stat3_minus_stat4": [
+        -0.0004,
+        0.0008
+      ]
+    },
+    "autoattack": {
+      "PIP_SVM": 0.9953,
+      "raw_PCA3072_LR": 0.9995,
+      "StatInv_3stat": 0.9996,
+      "StatInv_4stat": 0.9996,
+      "raw_PCA3072_LR_shuffled": 0.3849,
+      "ci_stat3_minus_pca3072": [
+        -0.0004,
+        0.0006
+      ],
+      "ci_stat3_minus_pip": [
+        0.0024,
+        0.0065
+      ],
+      "ci_stat3_minus_stat4": [
+        -0.0001,
+        0.0001
+      ]
+    }
+  },
+  "joint_bootstrap": {
+    "pgd": {
+      "PIP_AUROC": 0.9965,
+      "StatInv_AUROC": 0.998,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9723,
+      "ci_AUROC_delta": [
+        0.0004,
+        0.0027
+      ],
+      "ci_TPR@1%FPR_delta": [
+        -0.0025,
+        0.0745
+      ]
+    },
+    "cw": {
+      "PIP_AUROC": 0.9873,
+      "StatInv_AUROC": 0.9933,
+      "PIP_TPR@1%FPR": 0.8809,
+      "StatInv_TPR@1%FPR": 0.9179,
+      "ci_AUROC_delta": [
+        0.0031,
+        0.0087
+      ],
+      "ci_TPR@1%FPR_delta": [
+        -0.008,
+        0.1327
+      ]
+    },
+    "uap": {
+      "PIP_AUROC": 0.9927,
+      "StatInv_AUROC": 0.9968,
+      "PIP_TPR@1%FPR": 0.8984,
+      "StatInv_TPR@1%FPR": 0.9497,
+      "ci_AUROC_delta": [
+        0.0021,
+        0.0064
+      ],
+      "ci_TPR@1%FPR_delta": [
+        0.0015,
+        0.1688
+      ]
+    },
+    "autoattack": {
+      "PIP_AUROC": 0.9977,
+      "StatInv_AUROC": 0.9995,
+      "PIP_TPR@1%FPR": 0.9713,
+      "StatInv_TPR@1%FPR": 0.9908,
+      "ci_AUROC_delta": [
+        0.0008,
+        0.0031
+      ],
+      "ci_TPR@1%FPR_delta": [
+        0.003,
+        0.0739
+      ]
+    }
+  }
+}

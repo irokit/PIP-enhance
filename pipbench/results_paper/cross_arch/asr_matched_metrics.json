@@ -1,0 +1,89 @@
+{
+  "min_asr_for_matching": 0.1982,
+  "models": {
+    "blip2": {
+      "transfer_asr": 0.4733,
+      "n_test": 974,
+      "PIP-SVM": {
+        "AUROC_all": 0.889,
+        "TPR_all": 0.2279,
+        "AUROC_success_only": 0.8995,
+        "TPR_success_only": 0.2364,
+        "success_conditional_recall": 0.2287,
+        "AUROC_matched_ASR_mean": 0.8991,
+        "AUROC_matched_ASR_ci": [
+          0.884,
+          0.914
+        ]
+      },
+      "StatInv": {
+        "AUROC_all": 0.8895,
+        "TPR_all": 0.2156,
+        "AUROC_success_only": 0.8938,
+        "TPR_success_only": 0.2299,
+        "success_conditional_recall": 0.2222,
+        "AUROC_matched_ASR_mean": 0.8938,
+        "AUROC_matched_ASR_ci": [
+          0.8784,
+          0.9102
+        ]
+      }
+    },
+    "qwen": {
+      "transfer_asr": 0.3901,
+      "n_test": 974,
+      "PIP-SVM": {
+        "AUROC_all": 0.8251,
+        "TPR_all": 0.0811,
+        "AUROC_success_only": 0.8206,
+        "TPR_success_only": 0.0684,
+        "success_conditional_recall": 0.059,
+        "AUROC_matched_ASR_mean": 0.8206,
+        "AUROC_matched_ASR_ci": [
+          0.8017,
+          0.8408
+        ]
+      },
+      "StatInv": {
+        "AUROC_all": 0.9671,
+        "TPR_all": 0.4774,
+        "AUROC_success_only": 0.9639,
+        "TPR_success_only": 0.4816,
+        "success_conditional_recall": 0.4763,
+        "AUROC_matched_ASR_mean": 0.9637,
+        "AUROC_matched_ASR_ci": [
+          0.9581,
+          0.9694
+        ]
+      }
+    },
+    "llava": {
+      "transfer_asr": 0.1982,
+      "n_test": 974,
+      "PIP-SVM": {
+        "AUROC_all": 0.5286,
+        "TPR_all": 0.0123,
+        "AUROC_success_only": 0.5535,
+        "TPR_success_only": 0.0155,
+        "success_conditional_recall": 0.0056,
+        "AUROC_matched_ASR_mean": 0.5535,
+        "AUROC_matched_ASR_ci": [
+          0.5535,
+          0.5535
+        ]
+      },
+      "StatInv": {
+        "AUROC_all": 0.9406,
+        "TPR_all": 0.3717,
+        "AUROC_success_only": 0.953,
+        "TPR_success_only": 0.4145,
+        "success_conditional_recall": 0.4086,
+        "AUROC_matched_ASR_mean": 0.953,
+        "AUROC_matched_ASR_ci": [
+          0.953,
+          0.953
+        ]
+      }
+    }
+  }
+}

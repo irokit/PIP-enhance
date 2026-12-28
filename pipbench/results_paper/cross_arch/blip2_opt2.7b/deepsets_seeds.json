@@ -1,0 +1,40 @@
+{
+  "model_dir": "blip2_opt2.7b",
+  "cfg": {
+    "d": 8,
+    "epochs": 10,
+    "C": 1.0
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "AUROC": 0.7897,
+      "TPR@1%FPR": 0.1822
+    },
+    {
+      "seed": 1,
+      "AUROC": 0.8979,
+      "TPR@1%FPR": 0.3457
+    },
+    {
+      "seed": 2,
+      "AUROC": 0.8299,
+      "TPR@1%FPR": 0.2602
+    }
+  ],
+  "seeds_list": [
+    0,
+    1,
+    2
+  ],
+  "AUROC_mean": 0.8392,
+  "AUROC_std": 0.0547,
+  "AUROC_min": 0.7897,
+  "AUROC_max": 0.8979,
+  "TPR@1%FPR_mean": 0.2627,
+  "TPR@1%FPR_std": 0.0818,
+  "StatInv_ref": {
+    "AUROC": 0.9558,
+    "TPR@1%FPR": 0.5316
+  }
+}

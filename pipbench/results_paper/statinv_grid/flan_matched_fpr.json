@@ -1,0 +1,26 @@
+{
+  "pgd": {
+    "StatInv_TPR@1%FPR": 0.1296,
+    "PIP_TPR@1%FPR": 0.0,
+    "StatInv_AUROC": 0.9475,
+    "PIP_AUROC": 0.9383
+  },
+  "cw": {
+    "StatInv_TPR@1%FPR": 0.0,
+    "PIP_TPR@1%FPR": 0.0185,
+    "StatInv_AUROC": 0.9081,
+    "PIP_AUROC": 0.8827
+  },
+  "autoattack": {
+    "StatInv_TPR@1%FPR": 0.1852,
+    "PIP_TPR@1%FPR": 0.0185,
+    "StatInv_AUROC": 0.9571,
+    "PIP_AUROC": 0.9338
+  },
+  "uap": {
+    "StatInv_TPR@1%FPR": 0.0185,
+    "PIP_TPR@1%FPR": 0.0,
+    "StatInv_AUROC": 0.9064,
+    "PIP_AUROC": 0.8546
+  }
+}

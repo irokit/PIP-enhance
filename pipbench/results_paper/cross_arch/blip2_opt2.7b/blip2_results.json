@@ -1,0 +1,39 @@
+{
+  "n_train": 1341,
+  "n_test": 974,
+  "feature_shape": [
+    6,
+    12,
+    32
+  ],
+  "PIP_SVM(PCA64+LinearSVC)": {
+    "AUROC": 0.7128,
+    "TPR@1%FPR": 0.0359,
+    "train_cal_FPR": 0.6099,
+    "train_cal_TPR": 0.9035,
+    "AUROC_shuffled": 0.5793
+  },
+  "StatInv(216d+LR)": {
+    "AUROC": 0.8824,
+    "TPR@1%FPR": 0.2248,
+    "train_cal_FPR": 0.2556,
+    "train_cal_TPR": 0.8511,
+    "AUROC_shuffled": 0.8824
+  },
+  "raw+PCA216+LR": {
+    "AUROC": 0.7503,
+    "TPR@1%FPR": 0.0565,
+    "train_cal_FPR": 0.5277,
+    "train_cal_TPR": 0.8634,
+    "AUROC_shuffled": 0.5846
+  },
+  "ci_AUROC_StatInv_minus_PIP": [
+    -0.0131,
+    0.0484
+  ],
+  "ci_AUROC_StatInv_minus_PCA216": [
+    -0.0383,
+    0.0194
+  ],
+  "protocol": "BLIP2-opt2.7b train: clean+BLIP2-PGD (1341 pairs); test: 974 common images with Vicuna-PGD adv (zero-attack-transfer), threshold calibrated on BLIP2 train tpr95"
+}

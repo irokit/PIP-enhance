@@ -1,0 +1,89 @@
+{
+  "n_train": 1341,
+  "n_test": 974,
+  "raw_dim": 2304,
+  "stat_dim": 216,
+  "attention_shape": [
+    6,
+    12,
+    32
+  ],
+  "selection": {
+    "PIP-SVM": {
+      "cfg": [
+        "pip",
+        256,
+        1.0
+      ],
+      "cv_auroc": 0.9336
+    },
+    "StatInv": {
+      "cfg": 1.0,
+      "cv_auroc": 0.9493
+    },
+    "raw+PCA+LR": {
+      "cfg": 0.1,
+      "cv_auroc": 0.9408
+    }
+  },
+  "calibration": {
+    "PIP-SVM": {
+      "tpr95_thr": -0.13921691312651996,
+      "fpr1_thr": 0.8602416858988925,
+      "pool_fpr_at_fpr1": 0.010439970171513796,
+      "pool_tpr_at_fpr1": 0.6621923937360179
+    },
+    "StatInv": {
+      "tpr95_thr": -0.5623391302154933,
+      "fpr1_thr": 2.0143020937825895,
+      "pool_fpr_at_fpr1": 0.010439970171513796,
+      "pool_tpr_at_fpr1": 0.6480238627889635
+    },
+    "raw+PCA+LR": {
+      "tpr95_thr": -0.2663319068932506,
+      "fpr1_thr": 1.8542294197403009,
+      "pool_fpr_at_fpr1": 0.010439970171513796,
+      "pool_tpr_at_fpr1": 0.6838180462341537
+    }
+  },
+  "attacks": {
+    "pgd": {
+      "PIP-SVM": {
+        "AUROC": 0.889,
+        "TPR@1%FPR": 0.2279,
+        "test_FPR_at_fpr1_thr": 0.0359,
+        "test_TPR_at_fpr1_thr": 0.423,
+        "test_FPR_at_tpr95_thr": 0.1561,
+        "AUROC_shuffled": 0.5465
+      },
+      "StatInv": {
+        "AUROC": 0.8895,
+        "TPR@1%FPR": 0.2156,
+        "test_FPR_at_fpr1_thr": 0.0267,
+        "test_TPR_at_fpr1_thr": 0.3994,
+        "test_FPR_at_tpr95_thr": 0.1899,
+        "AUROC_shuffled": 0.8895
+      },
+      "raw+PCA+LR": {
+        "AUROC": 0.8897,
+        "TPR@1%FPR": 0.2546,
+        "test_FPR_at_fpr1_thr": 0.0359,
+        "test_TPR_at_fpr1_thr": 0.4281,
+        "test_FPR_at_tpr95_thr": 0.1509,
+        "AUROC_shuffled": 0.5469
+      }
+    }
+  },
+  "ci_pgd_StatInv_minus_PIP": [
+    -0.0132,
+    0.0154
+  ],
+  "ci_pgd_StatInv_minus_PCA": [
+    -0.0149,
+    0.0145
+  ],
+  "ci_pgd_PIP_minus_PCA": [
+    -0.0023,
+    0.0008
+  ]
+}

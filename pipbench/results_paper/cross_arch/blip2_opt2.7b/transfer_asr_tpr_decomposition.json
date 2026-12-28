@@ -1,0 +1,25 @@
+{
+  "model": "blip2",
+  "n_test": 974,
+  "transfer_asr": 0.4733,
+  "PIP-SVM": {
+    "threshold_at_1pctFPR": 1.4646,
+    "detect_rate_attack_success": 0.2364,
+    "detect_rate_attack_failure": 0.2203,
+    "n_success": 461,
+    "n_failure": 513,
+    "mean_score_success": 0.742,
+    "mean_score_failure": 0.6329,
+    "mean_score_clean": -1.4516
+  },
+  "StatInv": {
+    "threshold_at_1pctFPR": 3.4311,
+    "detect_rate_attack_success": 0.2299,
+    "detect_rate_attack_failure": 0.2027,
+    "n_success": 461,
+    "n_failure": 513,
+    "mean_score_success": 1.6518,
+    "mean_score_failure": 1.4412,
+    "mean_score_clean": -3.3172
+  }
+}

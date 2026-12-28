@@ -1,0 +1,40 @@
+{
+  "model_dir": "internvl35_4b",
+  "cfg": {
+    "d": 8,
+    "epochs": 10,
+    "C": 1.0
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "AUROC": 0.9997,
+      "TPR@1%FPR": 0.9795
+    },
+    {
+      "seed": 1,
+      "AUROC": 0.9998,
+      "TPR@1%FPR": 0.9846
+    },
+    {
+      "seed": 2,
+      "AUROC": 0.9998,
+      "TPR@1%FPR": 0.9897
+    }
+  ],
+  "seeds_list": [
+    0,
+    1,
+    2
+  ],
+  "AUROC_mean": 0.9998,
+  "AUROC_std": 0.0001,
+  "AUROC_min": 0.9997,
+  "AUROC_max": 0.9998,
+  "TPR@1%FPR_mean": 0.9846,
+  "TPR@1%FPR_std": 0.0051,
+  "StatInv_ref": {
+    "AUROC": 0.9992,
+    "TPR@1%FPR": 0.9692
+  }
+}

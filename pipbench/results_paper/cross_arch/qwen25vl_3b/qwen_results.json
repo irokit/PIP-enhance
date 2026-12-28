@@ -1,0 +1,40 @@
+{
+  "n_train": 1341,
+  "n_test": 974,
+  "raw_dim": 147456,
+  "stat_dim": 1728,
+  "attention_shape": [
+    36,
+    16,
+    256
+  ],
+  "PIP_SVM(PCA64+LinearSVC)": {
+    "AUROC": 0.7382,
+    "TPR@1%FPR": 0.0318,
+    "train_cal_FPR": 0.5955,
+    "train_cal_TPR": 0.9014,
+    "AUROC_shuffled": 0.5588
+  },
+  "StatInv(1728d+LR)": {
+    "AUROC": 0.9658,
+    "TPR@1%FPR": 0.3645,
+    "train_cal_FPR": 0.04,
+    "train_cal_TPR": 0.7454,
+    "AUROC_shuffled": 0.9658
+  },
+  "raw+PCA1728+LR": {
+    "AUROC": 0.9078,
+    "TPR@1%FPR": 0.2207,
+    "train_cal_FPR": 0.0441,
+    "train_cal_TPR": 0.5513,
+    "AUROC_shuffled": 0.5152
+  },
+  "ci_AUROC_StatInv_minus_PIP": [
+    0.0034,
+    0.0507
+  ],
+  "ci_AUROC_StatInv_minus_PCA1728": [
+    -0.0072,
+    0.0267
+  ]
+}

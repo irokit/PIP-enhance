@@ -1,0 +1,38 @@
+{
+  "model": "internvl",
+  "attention_shape": [
+    24,
+    14,
+    256
+  ],
+  "d": 8,
+  "dropout": 0.0,
+  "cv": {
+    "d8_ep10": {
+      "C": 1.0,
+      "auroc": 0.8501
+    },
+    "d8_ep30": {
+      "C": 1.0,
+      "auroc": 0.9856
+    },
+    "d8_ep60": {
+      "C": 1.0,
+      "auroc": 0.9723
+    }
+  },
+  "selected": {
+    "d": 8,
+    "epochs": 30,
+    "C": 1.0
+  },
+  "DeepSets": {
+    "AUROC": 0.5164,
+    "TPR@1%FPR": 0.0113
+  },
+  "StatInv_ref": {
+    "C": 0.01,
+    "AUROC": 0.5134,
+    "TPR@1%FPR": 0.0041
+  }
+}

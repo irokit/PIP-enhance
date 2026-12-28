@@ -1,0 +1,2562 @@
+{
+  "summary": {
+    "AUROC": {
+      "min": 0.0,
+      "mean": 0.0002,
+      "max": 0.0008,
+      "wins3": 56,
+      "ties": 16,
+      "wins4": 0
+    },
+    "TPR": {
+      "min": -0.041,
+      "mean": -0.0014,
+      "max": 0.0524,
+      "wins3": 27,
+      "ties": 6,
+      "wins4": 39
+    },
+    "FPR": {
+      "min": -0.0062,
+      "mean": -0.001,
+      "max": 0.0011,
+      "wins3": 8,
+      "ties": 32,
+      "wins4": 32
+    },
+    "precision_10to1": {
+      "min": -0.0108,
+      "mean": 0.0078,
+      "max": 0.055,
+      "wins3": 45,
+      "ties": 8,
+      "wins4": 19
+    }
+  },
+  "cells": [
+    {
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.0040999999999999925,
+        "FPR": -0.0010000000000000005,
+        "precision_10to1": 0.00990000000000002
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.0,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00039999999999995595,
+        "TPR": -0.008199999999999985,
+        "FPR": -0.0010000000000000005,
+        "precision_10to1": 0.012399999999999967
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00039999999999995595,
+        "TPR": 0.01440000000000008,
+        "FPR": 0.0,
+        "precision_10to1": 0.0009000000000000119
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0010000000000000009,
+        "FPR": -0.0010000000000000005,
+        "precision_10to1": 0.009800000000000031
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0020999999999999908,
+        "FPR": 0.0,
+        "precision_10to1": 9.999999999998899e-05
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.01539999999999997,
+        "FPR": -0.0010000000000000005,
+        "precision_10to1": 0.014699999999999935
+      }
+    },
+    {
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.03179999999999994,
+        "FPR": 0.0,
+        "precision_10to1": 0.0031999999999999806
+      }
+    },
+    {
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": -0.0030999999999999917,
+        "FPR": -0.006199999999999999,
+        "precision_10to1": 0.052000000000000046
+      }
+    },
+    {
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": -0.009299999999999975,
+        "FPR": -0.001,
+        "precision_10to1": 0.009700000000000042
+      }
+    },
+    {
+      "train": "CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.011299999999999977,
+        "FPR": -0.006199999999999999,
+        "precision_10to1": 0.05249999999999999
+      }
+    },
+    {
+      "train": "CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.01639999999999997,
+        "FPR": -0.001,
+        "precision_10to1": 0.009600000000000053
+      }
+    },
+    {
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.000500000000000056,
+        "TPR": -0.0010999999999999899,
+        "FPR": -0.006199999999999999,
+        "precision_10to1": 0.05180000000000007
+      }
+    },
+    {
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.000500000000000056,
+        "TPR": -0.0030999999999999917,
+        "FPR": -0.001,
+        "precision_10to1": 0.00979999999999992
+      }
+    },
+    {
+      "train": "CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0006000000000000449,
+        "TPR": -0.010300000000000087,
+        "FPR": -0.006199999999999999,
+        "precision_10to1": 0.05500000000000005
+      }
+    },
+    {
+      "train": "CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0006000000000000449,
+        "TPR": -0.03180000000000005,
+        "FPR": -0.001,
+        "precision_10to1": 0.009399999999999964
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0030000000000000027,
+        "FPR": 0.0,
+        "precision_10to1": 9.999999999998899e-05
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0040999999999999925,
+        "FPR": 0.0010999999999999994,
+        "precision_10to1": -0.009399999999999964
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.0,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.0040999999999999925,
+        "FPR": 0.0010999999999999994,
+        "precision_10to1": -0.010000000000000009
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0041000000000001036,
+        "FPR": 0.0,
+        "precision_10to1": 0.00019999999999997797
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0020000000000000018,
+        "FPR": 0.0010999999999999994,
+        "precision_10to1": -0.009300000000000086
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": 0.005199999999999982,
+        "FPR": 0.0,
+        "precision_10to1": 0.00029999999999996696
+      }
+    },
+    {
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": 0.007199999999999984,
+        "FPR": 0.0010999999999999994,
+        "precision_10to1": -0.010399999999999965
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": -0.014399999999999968,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.01959999999999995
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.000500000000000056,
+        "TPR": -0.008199999999999985,
+        "FPR": 0.0,
+        "precision_10to1": -0.0004999999999999449
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.000500000000000056,
+        "TPR": -0.024600000000000066,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.02070000000000005
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.0010000000000000009,
+        "FPR": 0.0,
+        "precision_10to1": 9.999999999998899e-05
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.01539999999999997,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.019100000000000006
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00040000000000006697,
+        "TPR": -0.008199999999999985,
+        "FPR": 0.0,
+        "precision_10to1": -0.0006000000000000449
+      }
+    },
+    {
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00040000000000006697,
+        "TPR": -0.041000000000000036,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.02190000000000003
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0010000000000000009,
+        "FPR": -0.001,
+        "precision_10to1": 0.00990000000000002
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.007199999999999984,
+        "FPR": 0.0,
+        "precision_10to1": 0.000500000000000056
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": -0.0020999999999999908,
+        "FPR": -0.001,
+        "precision_10to1": 0.010499999999999954
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": 0.008199999999999985,
+        "FPR": 0.0,
+        "precision_10to1": 0.0006000000000000449
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": -0.0010999999999999899,
+        "FPR": -0.001,
+        "precision_10to1": 0.009700000000000042
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0030999999999999917,
+        "FPR": 0.0,
+        "precision_10to1": 0.00019999999999997797
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.000300000000000078,
+        "TPR": -0.0040999999999999925,
+        "FPR": -0.001,
+        "precision_10to1": 0.011200000000000099
+      }
+    },
+    {
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.000300000000000078,
+        "TPR": 0.006199999999999983,
+        "FPR": 0.0,
+        "precision_10to1": 0.0004999999999999449
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.0010000000000000009,
+        "FPR": 0.0,
+        "precision_10to1": -9.999999999998899e-05
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.01539999999999997,
+        "FPR": 0.0010000000000000005,
+        "precision_10to1": -0.009500000000000064
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": -0.0010000000000000009,
+        "FPR": 0.0,
+        "precision_10to1": -9.999999999998899e-05
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00029999999999996696,
+        "TPR": 0.04820000000000002,
+        "FPR": 0.0010000000000000005,
+        "precision_10to1": -0.010200000000000098
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0030999999999999917,
+        "FPR": 0.0010000000000000005,
+        "precision_10to1": -0.009599999999999942
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.006100000000000105,
+        "FPR": 0.0,
+        "precision_10to1": 0.0007000000000000339
+      }
+    },
+    {
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.0524,
+        "FPR": 0.0010000000000000005,
+        "precision_10to1": -0.010800000000000032
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.008199999999999985,
+        "FPR": -0.0051,
+        "precision_10to1": 0.02310000000000001
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.009200000000000097,
+        "FPR": 0.0,
+        "precision_10to1": -0.0011999999999999789
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0008000000000000229,
+        "TPR": -0.0040999999999999925,
+        "FPR": -0.0051,
+        "precision_10to1": 0.024499999999999966
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0008000000000000229,
+        "TPR": -0.027699999999999947,
+        "FPR": 0.0,
+        "precision_10to1": -0.0040999999999999925
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.0041999999999999815,
+        "FPR": -0.0051,
+        "precision_10to1": 0.02400000000000002
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.01849999999999996,
+        "FPR": 0.0,
+        "precision_10to1": -0.0023000000000000798
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.0,
+        "FPR": -0.0051,
+        "precision_10to1": 0.024600000000000066
+      }
+    },
+    {
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.005199999999999982,
+        "FPR": 0.0,
+        "precision_10to1": -0.000500000000000056
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.0020999999999999908,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.020400000000000085
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.0010000000000000009,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0008000000000000229,
+        "TPR": -0.005199999999999982,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.02529999999999999
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0008000000000000229,
+        "TPR": 0.013299999999999979,
+        "FPR": 0.0,
+        "precision_10to1": 0.00029999999999996696
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": -0.0010000000000000009,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.019600000000000062
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 9.999999999998899e-05,
+        "TPR": 0.0030000000000000027,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00010000000000010001,
+        "TPR": -0.005099999999999993,
+        "FPR": -0.0020000000000000005,
+        "precision_10to1": 0.020199999999999996
+      }
+    },
+    {
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00010000000000010001,
+        "TPR": -0.0020999999999999908,
+        "FPR": 0.0,
+        "precision_10to1": -9.999999999998899e-05
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": -0.010199999999999987,
+        "FPR": 0.0,
+        "precision_10to1": -0.00019999999999997797
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.0,
+        "TPR": 0.0010000000000000009,
+        "FPR": -0.0010999999999999998,
+        "precision_10to1": 0.010700000000000043
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.010299999999999976,
+        "FPR": 0.0,
+        "precision_10to1": -0.000300000000000078
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.0010999999999999899,
+        "FPR": -0.0010999999999999998,
+        "precision_10to1": 0.01200000000000001
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00010000000000010001,
+        "TPR": 0.0020000000000000018,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00010000000000010001,
+        "TPR": -0.0040999999999999925,
+        "FPR": -0.0010999999999999998,
+        "precision_10to1": 0.010199999999999987
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": 0.0,
+        "FPR": 0.0,
+        "precision_10to1": 0.0
+      }
+    },
+    {
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "delta": {
+        "AUROC": 0.00019999999999997797,
+        "TPR": -0.0010999999999999899,
+        "FPR": -0.0010999999999999998,
+        "precision_10to1": 0.011299999999999977
+      }
+    }
+  ],
+  "four": [
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9989,
+      "AUCPR": 0.999,
+      "TPR": 0.9528,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9587,
+      "F1_10to1": 0.9557
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9989,
+      "AUCPR": 0.999,
+      "TPR": 0.96,
+      "FPR": 0.0041,
+      "precision_10to1": 0.959,
+      "F1_10to1": 0.9595
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9829,
+      "AUCPR": 0.9849,
+      "TPR": 0.7218,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9462,
+      "F1_10to1": 0.8189
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9829,
+      "AUCPR": 0.9849,
+      "TPR": 0.7392,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9474,
+      "F1_10to1": 0.8304
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9805,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9598,
+      "F1_10to1": 0.97
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9856,
+      "FPR": 0.0041,
+      "precision_10to1": 0.96,
+      "F1_10to1": 0.9726
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9785,
+      "AUCPR": 0.9797,
+      "TPR": 0.5657,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9323,
+      "F1_10to1": 0.7042
+    },
+    {
+      "config": "four",
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9785,
+      "AUCPR": 0.9797,
+      "TPR": 0.5842,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9343,
+      "F1_10to1": 0.7189
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9947,
+      "AUCPR": 0.9954,
+      "TPR": 0.9405,
+      "FPR": 0.0144,
+      "precision_10to1": 0.8674,
+      "F1_10to1": 0.9025
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9947,
+      "AUCPR": 0.9954,
+      "TPR": 0.9292,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9476,
+      "F1_10to1": 0.9383
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9927,
+      "AUCPR": 0.9934,
+      "TPR": 0.9158,
+      "FPR": 0.0144,
+      "precision_10to1": 0.8643,
+      "F1_10to1": 0.8893
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9927,
+      "AUCPR": 0.9934,
+      "TPR": 0.8953,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9458,
+      "F1_10to1": 0.9198
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9951,
+      "AUCPR": 0.9962,
+      "TPR": 0.9487,
+      "FPR": 0.0144,
+      "precision_10to1": 0.8684,
+      "F1_10to1": 0.9068
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9951,
+      "AUCPR": 0.9962,
+      "TPR": 0.9374,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9481,
+      "F1_10to1": 0.9427
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9873,
+      "AUCPR": 0.9886,
+      "TPR": 0.8604,
+      "FPR": 0.0144,
+      "precision_10to1": 0.8569,
+      "F1_10to1": 0.8586
+    },
+    {
+      "config": "four",
+      "train": "CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9873,
+      "AUCPR": 0.9886,
+      "TPR": 0.8265,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9415,
+      "F1_10to1": 0.8803
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9976,
+      "AUCPR": 0.9978,
+      "TPR": 0.9405,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9582,
+      "F1_10to1": 0.9492
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9976,
+      "AUCPR": 0.9978,
+      "TPR": 0.9548,
+      "FPR": 0.0051,
+      "precision_10to1": 0.949,
+      "F1_10to1": 0.9519
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9926,
+      "AUCPR": 0.9933,
+      "TPR": 0.8665,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9548,
+      "F1_10to1": 0.9085
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9926,
+      "AUCPR": 0.9933,
+      "TPR": 0.8809,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9449,
+      "F1_10to1": 0.9118
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.999,
+      "AUCPR": 0.9991,
+      "TPR": 0.9702,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9594,
+      "F1_10to1": 0.9648
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.999,
+      "AUCPR": 0.9991,
+      "TPR": 0.9795,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9502,
+      "F1_10to1": 0.9646
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9886,
+      "AUCPR": 0.9894,
+      "TPR": 0.7895,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9506,
+      "F1_10to1": 0.8626
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9886,
+      "AUCPR": 0.9894,
+      "TPR": 0.8193,
+      "FPR": 0.0051,
+      "precision_10to1": 0.941,
+      "F1_10to1": 0.876
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9971,
+      "AUCPR": 0.9973,
+      "TPR": 0.9353,
+      "FPR": 0.0051,
+      "precision_10to1": 0.948,
+      "F1_10to1": 0.9416
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9971,
+      "AUCPR": 0.9973,
+      "TPR": 0.9374,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9481,
+      "F1_10to1": 0.9427
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9904,
+      "AUCPR": 0.9916,
+      "TPR": 0.8593,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9436,
+      "F1_10to1": 0.8995
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9904,
+      "AUCPR": 0.9916,
+      "TPR": 0.8614,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9438,
+      "F1_10to1": 0.9007
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9986,
+      "AUCPR": 0.9987,
+      "TPR": 0.9661,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9495,
+      "F1_10to1": 0.9578
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9986,
+      "AUCPR": 0.9987,
+      "TPR": 0.9702,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9497,
+      "F1_10to1": 0.9599
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.985,
+      "AUCPR": 0.9865,
+      "TPR": 0.768,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9373,
+      "F1_10to1": 0.8442
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.985,
+      "AUCPR": 0.9865,
+      "TPR": 0.7741,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9378,
+      "F1_10to1": 0.8481
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9973,
+      "AUCPR": 0.9975,
+      "TPR": 0.9415,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9483,
+      "F1_10to1": 0.9449
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9973,
+      "AUCPR": 0.9975,
+      "TPR": 0.9456,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9388,
+      "F1_10to1": 0.9422
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9925,
+      "AUCPR": 0.9932,
+      "TPR": 0.8717,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9444,
+      "F1_10to1": 0.9066
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9925,
+      "AUCPR": 0.9932,
+      "TPR": 0.8789,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9345,
+      "F1_10to1": 0.9058
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9682,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9496,
+      "F1_10to1": 0.9588
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9743,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9405,
+      "F1_10to1": 0.9571
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9882,
+      "AUCPR": 0.9891,
+      "TPR": 0.8039,
+      "FPR": 0.0051,
+      "precision_10to1": 0.94,
+      "F1_10to1": 0.8666
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9882,
+      "AUCPR": 0.9891,
+      "TPR": 0.8193,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9301,
+      "F1_10to1": 0.8712
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9425,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9684,
+      "F1_10to1": 0.9553
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9487,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9686,
+      "F1_10to1": 0.9585
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9715,
+      "AUCPR": 0.9748,
+      "TPR": 0.6478,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9546,
+      "F1_10to1": 0.7719
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9715,
+      "AUCPR": 0.9748,
+      "TPR": 0.6571,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9552,
+      "F1_10to1": 0.7786
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9887,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9698,
+      "F1_10to1": 0.9792
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9887,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9698,
+      "F1_10to1": 0.9792
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9695,
+      "AUCPR": 0.9712,
+      "TPR": 0.5257,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9446,
+      "F1_10to1": 0.6755
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9695,
+      "AUCPR": 0.9712,
+      "TPR": 0.5472,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9467,
+      "F1_10to1": 0.6936
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9879,
+      "AUCPR": 0.9894,
+      "TPR": 0.9548,
+      "FPR": 0.0472,
+      "precision_10to1": 0.6691,
+      "F1_10to1": 0.7868
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9879,
+      "AUCPR": 0.9894,
+      "TPR": 0.8624,
+      "FPR": 0.0123,
+      "precision_10to1": 0.875,
+      "F1_10to1": 0.8687
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9786,
+      "AUCPR": 0.9805,
+      "TPR": 0.9014,
+      "FPR": 0.0472,
+      "precision_10to1": 0.6562,
+      "F1_10to1": 0.7595
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9786,
+      "AUCPR": 0.9805,
+      "TPR": 0.8029,
+      "FPR": 0.0123,
+      "precision_10to1": 0.867,
+      "F1_10to1": 0.8337
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9886,
+      "AUCPR": 0.9905,
+      "TPR": 0.9559,
+      "FPR": 0.0472,
+      "precision_10to1": 0.6693,
+      "F1_10to1": 0.7873
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9886,
+      "AUCPR": 0.9905,
+      "TPR": 0.8922,
+      "FPR": 0.0123,
+      "precision_10to1": 0.8787,
+      "F1_10to1": 0.8854
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9938,
+      "FPR": 0.0472,
+      "precision_10to1": 0.6779,
+      "F1_10to1": 0.806
+    },
+    {
+      "config": "four",
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9867,
+      "FPR": 0.0123,
+      "precision_10to1": 0.889,
+      "F1_10to1": 0.9353
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9977,
+      "AUCPR": 0.9979,
+      "TPR": 0.9384,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9581,
+      "F1_10to1": 0.9481
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9977,
+      "AUCPR": 0.9979,
+      "TPR": 0.9107,
+      "FPR": 0.001,
+      "precision_10to1": 0.9889,
+      "F1_10to1": 0.9482
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.984,
+      "AUCPR": 0.9855,
+      "TPR": 0.7444,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9477,
+      "F1_10to1": 0.8338
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.984,
+      "AUCPR": 0.9855,
+      "TPR": 0.6489,
+      "FPR": 0.001,
+      "precision_10to1": 0.9844,
+      "F1_10to1": 0.7822
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9993,
+      "AUCPR": 0.9993,
+      "TPR": 0.9825,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9599,
+      "F1_10to1": 0.9711
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9993,
+      "AUCPR": 0.9993,
+      "TPR": 0.9641,
+      "FPR": 0.001,
+      "precision_10to1": 0.9895,
+      "F1_10to1": 0.9766
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9984,
+      "AUCPR": 0.9985,
+      "TPR": 0.9476,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9585,
+      "F1_10to1": 0.953
+    },
+    {
+      "config": "four",
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9984,
+      "AUCPR": 0.9985,
+      "TPR": 0.9107,
+      "FPR": 0.001,
+      "precision_10to1": 0.9889,
+      "F1_10to1": 0.9482
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.998,
+      "AUCPR": 0.9982,
+      "TPR": 0.9476,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9788,
+      "F1_10to1": 0.963
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.998,
+      "AUCPR": 0.9982,
+      "TPR": 0.9251,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9783,
+      "F1_10to1": 0.9509
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9931,
+      "AUCPR": 0.9937,
+      "TPR": 0.8573,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9766,
+      "F1_10to1": 0.9131
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9931,
+      "AUCPR": 0.9937,
+      "TPR": 0.8214,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9756,
+      "F1_10to1": 0.8919
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9994,
+      "AUCPR": 0.9995,
+      "TPR": 0.9754,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9794,
+      "F1_10to1": 0.9774
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9994,
+      "AUCPR": 0.9995,
+      "TPR": 0.9661,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9792,
+      "F1_10to1": 0.9726
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9966,
+      "AUCPR": 0.9968,
+      "TPR": 0.9004,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9777,
+      "F1_10to1": 0.9375
+    },
+    {
+      "config": "four",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9966,
+      "AUCPR": 0.9968,
+      "TPR": 0.8758,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9771,
+      "F1_10to1": 0.9237
+    }
+  ],
+  "three": [
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.999,
+      "AUCPR": 0.999,
+      "TPR": 0.9487,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9686,
+      "F1_10to1": 0.9585
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.999,
+      "AUCPR": 0.999,
+      "TPR": 0.96,
+      "FPR": 0.0041,
+      "precision_10to1": 0.959,
+      "F1_10to1": 0.9595
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9833,
+      "AUCPR": 0.9854,
+      "TPR": 0.7136,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9586,
+      "F1_10to1": 0.8181
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9833,
+      "AUCPR": 0.9854,
+      "TPR": 0.7536,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9483,
+      "F1_10to1": 0.8398
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9815,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9696,
+      "F1_10to1": 0.9755
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9877,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9601,
+      "F1_10to1": 0.9737
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9787,
+      "AUCPR": 0.9802,
+      "TPR": 0.5503,
+      "FPR": 0.0031,
+      "precision_10to1": 0.947,
+      "F1_10to1": 0.6961
+    },
+    {
+      "config": "three",
+      "train": "PGD",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9787,
+      "AUCPR": 0.9802,
+      "TPR": 0.616,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9375,
+      "F1_10to1": 0.7435
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.995,
+      "AUCPR": 0.9957,
+      "TPR": 0.9374,
+      "FPR": 0.0082,
+      "precision_10to1": 0.9194,
+      "F1_10to1": 0.9283
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.995,
+      "AUCPR": 0.9957,
+      "TPR": 0.9199,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9573,
+      "F1_10to1": 0.9382
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9929,
+      "AUCPR": 0.9937,
+      "TPR": 0.9045,
+      "FPR": 0.0082,
+      "precision_10to1": 0.9168,
+      "F1_10to1": 0.9106
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9929,
+      "AUCPR": 0.9937,
+      "TPR": 0.8789,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9554,
+      "F1_10to1": 0.9155
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9956,
+      "AUCPR": 0.9966,
+      "TPR": 0.9476,
+      "FPR": 0.0082,
+      "precision_10to1": 0.9202,
+      "F1_10to1": 0.9337
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9956,
+      "AUCPR": 0.9966,
+      "TPR": 0.9343,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9579,
+      "F1_10to1": 0.9459
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9879,
+      "AUCPR": 0.9894,
+      "TPR": 0.8501,
+      "FPR": 0.0082,
+      "precision_10to1": 0.9119,
+      "F1_10to1": 0.8799
+    },
+    {
+      "config": "three",
+      "train": "CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9879,
+      "AUCPR": 0.9894,
+      "TPR": 0.7947,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9509,
+      "F1_10to1": 0.8658
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9976,
+      "AUCPR": 0.9979,
+      "TPR": 0.9435,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9583,
+      "F1_10to1": 0.9509
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9976,
+      "AUCPR": 0.9979,
+      "TPR": 0.9589,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9396,
+      "F1_10to1": 0.9492
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9928,
+      "AUCPR": 0.9935,
+      "TPR": 0.8665,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9548,
+      "F1_10to1": 0.9085
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9928,
+      "AUCPR": 0.9935,
+      "TPR": 0.885,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9349,
+      "F1_10to1": 0.9093
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.999,
+      "AUCPR": 0.9991,
+      "TPR": 0.9743,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9596,
+      "F1_10to1": 0.9669
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.999,
+      "AUCPR": 0.9991,
+      "TPR": 0.9815,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9409,
+      "F1_10to1": 0.9608
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9889,
+      "AUCPR": 0.99,
+      "TPR": 0.7947,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9509,
+      "F1_10to1": 0.8658
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9889,
+      "AUCPR": 0.99,
+      "TPR": 0.8265,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9306,
+      "F1_10to1": 0.8755
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9971,
+      "AUCPR": 0.9974,
+      "TPR": 0.9353,
+      "FPR": 0.0051,
+      "precision_10to1": 0.948,
+      "F1_10to1": 0.9416
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9971,
+      "AUCPR": 0.9974,
+      "TPR": 0.923,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9677,
+      "F1_10to1": 0.9448
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9909,
+      "AUCPR": 0.9919,
+      "TPR": 0.8511,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9431,
+      "F1_10to1": 0.8948
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9909,
+      "AUCPR": 0.9919,
+      "TPR": 0.8368,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9645,
+      "F1_10to1": 0.8961
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9671,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9496,
+      "F1_10to1": 0.9583
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9987,
+      "AUCPR": 0.9988,
+      "TPR": 0.9548,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9688,
+      "F1_10to1": 0.9617
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9854,
+      "AUCPR": 0.9869,
+      "TPR": 0.7598,
+      "FPR": 0.0051,
+      "precision_10to1": 0.9367,
+      "F1_10to1": 0.839
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-equal",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9854,
+      "AUCPR": 0.9869,
+      "TPR": 0.7331,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9597,
+      "F1_10to1": 0.8312
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9973,
+      "AUCPR": 0.9976,
+      "TPR": 0.9425,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9582,
+      "F1_10to1": 0.9503
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9973,
+      "AUCPR": 0.9976,
+      "TPR": 0.9528,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9393,
+      "F1_10to1": 0.946
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9928,
+      "AUCPR": 0.9935,
+      "TPR": 0.8696,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9549,
+      "F1_10to1": 0.9103
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9928,
+      "AUCPR": 0.9935,
+      "TPR": 0.8871,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9351,
+      "F1_10to1": 0.9104
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9671,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9593,
+      "F1_10to1": 0.9632
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9774,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9407,
+      "F1_10to1": 0.9587
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9885,
+      "AUCPR": 0.9897,
+      "TPR": 0.7998,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9512,
+      "F1_10to1": 0.8689
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW-2x",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9885,
+      "AUCPR": 0.9897,
+      "TPR": 0.8255,
+      "FPR": 0.0062,
+      "precision_10to1": 0.9306,
+      "F1_10to1": 0.8749
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9415,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9683,
+      "F1_10to1": 0.9547
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9641,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9591,
+      "F1_10to1": 0.9616
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9718,
+      "AUCPR": 0.9752,
+      "TPR": 0.6468,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9545,
+      "F1_10to1": 0.7711
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9718,
+      "AUCPR": 0.9752,
+      "TPR": 0.7053,
+      "FPR": 0.0041,
+      "precision_10to1": 0.945,
+      "F1_10to1": 0.8078
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9887,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9698,
+      "F1_10to1": 0.9792
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9996,
+      "AUCPR": 0.9996,
+      "TPR": 0.9918,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9602,
+      "F1_10to1": 0.9758
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9697,
+      "AUCPR": 0.9717,
+      "TPR": 0.5318,
+      "FPR": 0.0031,
+      "precision_10to1": 0.9453,
+      "F1_10to1": 0.6807
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9697,
+      "AUCPR": 0.9717,
+      "TPR": 0.5996,
+      "FPR": 0.0041,
+      "precision_10to1": 0.9359,
+      "F1_10to1": 0.7309
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9881,
+      "AUCPR": 0.9897,
+      "TPR": 0.9466,
+      "FPR": 0.0421,
+      "precision_10to1": 0.6922,
+      "F1_10to1": 0.7997
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9881,
+      "AUCPR": 0.9897,
+      "TPR": 0.8532,
+      "FPR": 0.0123,
+      "precision_10to1": 0.8738,
+      "F1_10to1": 0.8634
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9794,
+      "AUCPR": 0.9814,
+      "TPR": 0.8973,
+      "FPR": 0.0421,
+      "precision_10to1": 0.6807,
+      "F1_10to1": 0.7741
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9794,
+      "AUCPR": 0.9814,
+      "TPR": 0.7752,
+      "FPR": 0.0123,
+      "precision_10to1": 0.8629,
+      "F1_10to1": 0.8167
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9888,
+      "AUCPR": 0.9908,
+      "TPR": 0.9517,
+      "FPR": 0.0421,
+      "precision_10to1": 0.6933,
+      "F1_10to1": 0.8023
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9888,
+      "AUCPR": 0.9908,
+      "TPR": 0.8737,
+      "FPR": 0.0123,
+      "precision_10to1": 0.8764,
+      "F1_10to1": 0.8751
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9938,
+      "FPR": 0.0421,
+      "precision_10to1": 0.7025,
+      "F1_10to1": 0.8231
+    },
+    {
+      "config": "three",
+      "train": "UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9988,
+      "AUCPR": 0.9989,
+      "TPR": 0.9815,
+      "FPR": 0.0123,
+      "precision_10to1": 0.8885,
+      "F1_10to1": 0.9327
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.9978,
+      "AUCPR": 0.998,
+      "TPR": 0.9363,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9785,
+      "F1_10to1": 0.957
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.9978,
+      "AUCPR": 0.998,
+      "TPR": 0.9117,
+      "FPR": 0.001,
+      "precision_10to1": 0.9889,
+      "F1_10to1": 0.9487
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9848,
+      "AUCPR": 0.9863,
+      "TPR": 0.7392,
+      "FPR": 0.0021,
+      "precision_10to1": 0.973,
+      "F1_10to1": 0.8401
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9848,
+      "AUCPR": 0.9863,
+      "TPR": 0.6622,
+      "FPR": 0.001,
+      "precision_10to1": 0.9847,
+      "F1_10to1": 0.7919
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9994,
+      "AUCPR": 0.9994,
+      "TPR": 0.9815,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9795,
+      "F1_10to1": 0.9805
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9994,
+      "AUCPR": 0.9994,
+      "TPR": 0.9671,
+      "FPR": 0.001,
+      "precision_10to1": 0.9895,
+      "F1_10to1": 0.9782
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9985,
+      "AUCPR": 0.9986,
+      "TPR": 0.9425,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9787,
+      "F1_10to1": 0.9603
+    },
+    {
+      "config": "three",
+      "train": "AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9985,
+      "AUCPR": 0.9986,
+      "TPR": 0.9086,
+      "FPR": 0.001,
+      "precision_10to1": 0.9888,
+      "F1_10to1": 0.947
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "tpr95",
+      "AUROC": 0.998,
+      "AUCPR": 0.9982,
+      "TPR": 0.9374,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9786,
+      "F1_10to1": 0.9575
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "pgd",
+      "threshold": "f1opt",
+      "AUROC": 0.998,
+      "AUCPR": 0.9982,
+      "TPR": 0.9261,
+      "FPR": 0.001,
+      "precision_10to1": 0.989,
+      "F1_10to1": 0.9565
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "tpr95",
+      "AUROC": 0.9933,
+      "AUCPR": 0.9939,
+      "TPR": 0.847,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9763,
+      "F1_10to1": 0.9071
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "cw",
+      "threshold": "f1opt",
+      "AUROC": 0.9933,
+      "AUCPR": 0.9939,
+      "TPR": 0.8203,
+      "FPR": 0.001,
+      "precision_10to1": 0.9876,
+      "F1_10to1": 0.8962
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "tpr95",
+      "AUROC": 0.9995,
+      "AUCPR": 0.9995,
+      "TPR": 0.9774,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9794,
+      "F1_10to1": 0.9784
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "autoattack",
+      "threshold": "f1opt",
+      "AUROC": 0.9995,
+      "AUCPR": 0.9995,
+      "TPR": 0.962,
+      "FPR": 0.001,
+      "precision_10to1": 0.9894,
+      "F1_10to1": 0.9755
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "tpr95",
+      "AUROC": 0.9968,
+      "AUCPR": 0.997,
+      "TPR": 0.9004,
+      "FPR": 0.0021,
+      "precision_10to1": 0.9777,
+      "F1_10to1": 0.9375
+    },
+    {
+      "config": "three",
+      "train": "PGD+CW+AutoAttack+UAP",
+      "test": "uap",
+      "threshold": "f1opt",
+      "AUROC": 0.9968,
+      "AUCPR": 0.997,
+      "TPR": 0.8747,
+      "FPR": 0.001,
+      "precision_10to1": 0.9884,
+      "F1_10to1": 0.9281
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "n_common_test": 974,
+  "rows": [
+    {
+      "train": "PGD",
+      "test": "pgd",
+      "PIP_AUROC": 0.9921,
+      "StatInv_AUROC": 0.999,
+      "PIP_TPR@1%FPR": 0.9076,
+      "StatInv_TPR@1%FPR": 0.9846,
+      "PIP_TPR@2%FPR": 0.9363,
+      "StatInv_TPR@2%FPR": 0.9867
+    },
+    {
+      "train": "PGD",
+      "test": "cw",
+      "PIP_AUROC": 0.9624,
+      "StatInv_AUROC": 0.9833,
+      "PIP_TPR@1%FPR": 0.6797,
+      "StatInv_TPR@1%FPR": 0.846,
+      "PIP_TPR@2%FPR": 0.7628,
+      "StatInv_TPR@2%FPR": 0.8593
+    },
+    {
+      "train": "PGD",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9953,
+      "StatInv_AUROC": 0.9996,
+      "PIP_TPR@1%FPR": 0.9466,
+      "StatInv_TPR@1%FPR": 0.9949,
+      "PIP_TPR@2%FPR": 0.962,
+      "StatInv_TPR@2%FPR": 0.9949
+    },
+    {
+      "train": "PGD",
+      "test": "uap",
+      "PIP_AUROC": 0.9433,
+      "StatInv_AUROC": 0.9787,
+      "PIP_TPR@1%FPR": 0.5216,
+      "StatInv_TPR@1%FPR": 0.7618,
+      "PIP_TPR@2%FPR": 0.614,
+      "StatInv_TPR@2%FPR": 0.8018
+    },
+    {
+      "train": "PGD+C&W",
+      "test": "pgd",
+      "PIP_AUROC": 0.9908,
+      "StatInv_AUROC": 0.9971,
+      "PIP_TPR@1%FPR": 0.9014,
+      "StatInv_TPR@1%FPR": 0.9569,
+      "PIP_TPR@2%FPR": 0.9199,
+      "StatInv_TPR@2%FPR": 0.9702
+    },
+    {
+      "train": "PGD+C&W",
+      "test": "cw",
+      "PIP_AUROC": 0.9821,
+      "StatInv_AUROC": 0.9909,
+      "PIP_TPR@1%FPR": 0.8388,
+      "StatInv_TPR@1%FPR": 0.8973,
+      "PIP_TPR@2%FPR": 0.8624,
+      "StatInv_TPR@2%FPR": 0.9199
+    },
+    {
+      "train": "PGD+C&W",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9938,
+      "StatInv_AUROC": 0.9987,
+      "PIP_TPR@1%FPR": 0.922,
+      "StatInv_TPR@1%FPR": 0.9805,
+      "PIP_TPR@2%FPR": 0.9446,
+      "StatInv_TPR@2%FPR": 0.9846
+    },
+    {
+      "train": "PGD+C&W",
+      "test": "uap",
+      "PIP_AUROC": 0.9706,
+      "StatInv_AUROC": 0.9854,
+      "PIP_TPR@1%FPR": 0.7207,
+      "StatInv_TPR@1%FPR": 0.8347,
+      "PIP_TPR@2%FPR": 0.769,
+      "StatInv_TPR@2%FPR": 0.8758
+    },
+    {
+      "train": "PGD+C&W+AutoAttack+UAP",
+      "test": "pgd",
+      "PIP_AUROC": 0.9834,
+      "StatInv_AUROC": 0.9973,
+      "PIP_TPR@1%FPR": 0.8634,
+      "StatInv_TPR@1%FPR": 0.9384,
+      "PIP_TPR@2%FPR": 0.885,
+      "StatInv_TPR@2%FPR": 0.962
+    },
+    {
+      "train": "PGD+C&W+AutoAttack+UAP",
+      "test": "cw",
+      "PIP_AUROC": 0.9807,
+      "StatInv_AUROC": 0.9876,
+      "PIP_TPR@1%FPR": 0.807,
+      "StatInv_TPR@1%FPR": 0.8409,
+      "PIP_TPR@2%FPR": 0.845,
+      "StatInv_TPR@2%FPR": 0.8912
+    },
+    {
+      "train": "PGD+C&W+AutoAttack+UAP",
+      "test": "autoattack",
+      "PIP_AUROC": 0.9871,
+      "StatInv_AUROC": 0.9986,
+      "PIP_TPR@1%FPR": 0.886,
+      "StatInv_TPR@1%FPR": 0.9692,
+      "PIP_TPR@2%FPR": 0.9066,
+      "StatInv_TPR@2%FPR": 0.9836
+    },
+    {
+      "train": "PGD+C&W+AutoAttack+UAP",
+      "test": "uap",
+      "PIP_AUROC": 0.9836,
+      "StatInv_AUROC": 0.9929,
+      "PIP_TPR@1%FPR": 0.7906,
+      "StatInv_TPR@1%FPR": 0.8686,
+      "PIP_TPR@2%FPR": 0.8296,
+      "StatInv_TPR@2%FPR": 0.9343
+    }
+  ]
+}

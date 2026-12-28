@@ -1,0 +1,114 @@
+{
+  "blip2": {
+    "attention_shape": [
+      6,
+      12,
+      32
+    ],
+    "visual_tokens": 32,
+    "raw_dim": 2304,
+    "stat_dim": 216,
+    "mean_dim": 72,
+    "feat_ms_stat": 0.067,
+    "feat_ms_flat": 0.0,
+    "feat_ms_mean": 0.008,
+    "StatInv": {
+      "C": 1.0,
+      "cv_auroc": 0.9493,
+      "AUROC": 0.8895,
+      "TPR@1%FPR": 0.2156,
+      "infer_ms_per_sample": 0.0024
+    },
+    "mean-only": {
+      "C": 1.0,
+      "cv_auroc": 0.7878,
+      "AUROC": 0.6975,
+      "TPR@1%FPR": 0.0524,
+      "infer_ms_per_sample": 0.0005
+    }
+  },
+  "qwen": {
+    "attention_shape": [
+      36,
+      16,
+      256
+    ],
+    "visual_tokens": 256,
+    "raw_dim": 147456,
+    "stat_dim": 1728,
+    "mean_dim": 576,
+    "feat_ms_stat": 0.652,
+    "feat_ms_flat": 0.0,
+    "feat_ms_mean": 0.077,
+    "StatInv": {
+      "C": 0.01,
+      "cv_auroc": 0.9902,
+      "AUROC": 0.9671,
+      "TPR@1%FPR": 0.4774,
+      "infer_ms_per_sample": 0.0114
+    },
+    "mean-only": {
+      "C": 0.1,
+      "cv_auroc": 0.9878,
+      "AUROC": 0.9656,
+      "TPR@1%FPR": 0.3922,
+      "infer_ms_per_sample": 0.0052
+    }
+  },
+  "llava": {
+    "attention_shape": [
+      32,
+      32,
+      576
+    ],
+    "visual_tokens": 576,
+    "raw_dim": 589824,
+    "stat_dim": 3072,
+    "mean_dim": 1024,
+    "feat_ms_stat": 2.38,
+    "feat_ms_flat": 0.0,
+    "feat_ms_mean": 0.289,
+    "StatInv": {
+      "C": 1.0,
+      "cv_auroc": 0.9942,
+      "AUROC": 0.9406,
+      "TPR@1%FPR": 0.3717,
+      "infer_ms_per_sample": 0.0223
+    },
+    "mean-only": {
+      "C": 0.1,
+      "cv_auroc": 0.9928,
+      "AUROC": 0.9334,
+      "TPR@1%FPR": 0.424,
+      "infer_ms_per_sample": 0.0075
+    }
+  },
+  "internvl": {
+    "attention_shape": [
+      24,
+      14,
+      256
+    ],
+    "visual_tokens": 256,
+    "raw_dim": 86016,
+    "stat_dim": 1008,
+    "mean_dim": 336,
+    "feat_ms_stat": 0.371,
+    "feat_ms_flat": 0.0,
+    "feat_ms_mean": 0.048,
+    "StatInv": {
+      "C": 0.01,
+      "cv_auroc": 1.0,
+      "AUROC": 0.5134,
+      "TPR@1%FPR": 0.0041,
+      "infer_ms_per_sample": 0.0064
+    },
+    "mean-only": {
+      "C": 0.01,
+      "cv_auroc": 1.0,
+      "AUROC": 0.5108,
+      "TPR@1%FPR": 0.0062,
+      "infer_ms_per_sample": 0.0036
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "PGD-only": {
+    "C": 0.01,
+    "cv_auroc": 0.9902,
+    "attacks": {
+      "pgd": {
+        "AUROC": 0.9671,
+        "TPR@1%FPR": 0.4774
+      },
+      "cw": {
+        "AUROC": 0.746,
+        "TPR@1%FPR": 0.0626
+      },
+      "uap": {
+        "AUROC": 0.9834,
+        "TPR@1%FPR": 0.6766
+      },
+      "autoattack": {
+        "AUROC": 0.9793,
+        "TPR@1%FPR": 0.6448
+      }
+    }
+  },
+  "PGD+CW": {
+    "C": 0.01,
+    "cv_auroc": 0.9345,
+    "attacks": {
+      "pgd": {
+        "AUROC": 0.9731,
+        "TPR@1%FPR": 0.5277
+      },
+      "cw": {
+        "AUROC": 0.8917,
+        "TPR@1%FPR": 0.2752
+      },
+      "uap": {
+        "AUROC": 0.9721,
+        "TPR@1%FPR": 0.5277
+      },
+      "autoattack": {
+        "AUROC": 0.9834,
+        "TPR@1%FPR": 0.7248
+      }
+    }
+  }
+}

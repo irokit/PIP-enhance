@@ -1,0 +1,30 @@
+{
+  "model_dir": "blip2_opt2.7b",
+  "feature_suffix": "own_pip",
+  "attention_shape": [
+    6,
+    12,
+    32
+  ],
+  "shuffle_seed": 42,
+  "n": 974,
+  "n_test": 195,
+  "PIP-SVM": {
+    "pca_dim": 256,
+    "clean": 0.8081,
+    "shuffled": 0.5875
+  },
+  "raw+PCA+LR": {
+    "pca_dim": 256,
+    "clean": 0.7924,
+    "shuffled": 0.598
+  },
+  "StatInv": {
+    "clean": 0.9495,
+    "shuffled": 0.9495
+  },
+  "mean-only": {
+    "clean": 0.7576,
+    "shuffled": 0.5683
+  }
+}

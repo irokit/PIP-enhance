@@ -1,0 +1,636 @@
+{
+  "n_common_test": 974,
+  "nboot": 1000,
+  "ci": {
+    "PGD": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0043,
+          0.0096
+        ],
+        "ci_TPR1_delta": [
+          0.0354,
+          0.1935
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0156,
+          0.0267
+        ],
+        "ci_TPR1_delta": [
+          0.0766,
+          0.36
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0024,
+          0.0067
+        ],
+        "ci_TPR1_delta": [
+          0.0192,
+          0.1281
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0283,
+          0.0422
+        ],
+        "ci_TPR1_delta": [
+          0.1434,
+          0.4474
+        ]
+      }
+    },
+    "C&W": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0015,
+          0.006
+        ],
+        "ci_TPR1_delta": [
+          0.0216,
+          0.0945
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.003,
+          0.008
+        ],
+        "ci_TPR1_delta": [
+          0.0057,
+          0.0765
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0065,
+          0.0138
+        ],
+        "ci_TPR1_delta": [
+          0.0505,
+          0.1224
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0017,
+          0.0091
+        ],
+        "ci_TPR1_delta": [
+          0.0298,
+          0.1417
+        ]
+      }
+    },
+    "AutoAttack": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0055,
+          0.0104
+        ],
+        "ci_TPR1_delta": [
+          0.0988,
+          0.2292
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0174,
+          0.0308
+        ],
+        "ci_TPR1_delta": [
+          0.1907,
+          0.4239
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0017,
+          0.0039
+        ],
+        "ci_TPR1_delta": [
+          0.0321,
+          0.1204
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0278,
+          0.0426
+        ],
+        "ci_TPR1_delta": [
+          0.2709,
+          0.4824
+        ]
+      }
+    },
+    "UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0178,
+          0.0348
+        ],
+        "ci_TPR1_delta": [
+          0.0123,
+          0.1447
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0008,
+          0.0102
+        ],
+        "ci_TPR1_delta": [
+          -0.0874,
+          0.0912
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0525,
+          0.0811
+        ],
+        "ci_TPR1_delta": [
+          0.0801,
+          0.2094
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0016,
+          0.0046
+        ],
+        "ci_TPR1_delta": [
+          0.0053,
+          0.074
+        ]
+      }
+    },
+    "PGD+C&W": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.004,
+          0.0088
+        ],
+        "ci_TPR1_delta": [
+          0.0262,
+          0.0929
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.005,
+          0.0125
+        ],
+        "ci_TPR1_delta": [
+          0.0175,
+          0.0986
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0029,
+          0.0071
+        ],
+        "ci_TPR1_delta": [
+          0.0308,
+          0.0965
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.01,
+          0.0194
+        ],
+        "ci_TPR1_delta": [
+          0.0483,
+          0.1809
+        ]
+      }
+    },
+    "PGD+AutoAttack": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0042,
+          0.0085
+        ],
+        "ci_TPR1_delta": [
+          0.0625,
+          0.1518
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0194,
+          0.0315
+        ],
+        "ci_TPR1_delta": [
+          0.1872,
+          0.3649
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.002,
+          0.0047
+        ],
+        "ci_TPR1_delta": [
+          0.037,
+          0.0914
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0304,
+          0.0441
+        ],
+        "ci_TPR1_delta": [
+          0.2128,
+          0.4048
+        ]
+      }
+    },
+    "PGD+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0032,
+          0.0077
+        ],
+        "ci_TPR1_delta": [
+          0.0436,
+          0.1042
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0012,
+          0.0081
+        ],
+        "ci_TPR1_delta": [
+          -0.0324,
+          0.0888
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0032,
+          0.0084
+        ],
+        "ci_TPR1_delta": [
+          0.0286,
+          0.0953
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0038,
+          0.0082
+        ],
+        "ci_TPR1_delta": [
+          0.0592,
+          0.1557
+        ]
+      }
+    },
+    "C&W+AutoAttack": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0042,
+          0.0096
+        ],
+        "ci_TPR1_delta": [
+          0.0323,
+          0.1052
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0076,
+          0.0153
+        ],
+        "ci_TPR1_delta": [
+          0.0342,
+          0.1307
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0021,
+          0.0059
+        ],
+        "ci_TPR1_delta": [
+          0.0261,
+          0.0743
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0106,
+          0.0202
+        ],
+        "ci_TPR1_delta": [
+          0.0722,
+          0.2036
+        ]
+      }
+    },
+    "C&W+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0046,
+          0.0118
+        ],
+        "ci_TPR1_delta": [
+          0.0013,
+          0.0907
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0037,
+          0.0101
+        ],
+        "ci_TPR1_delta": [
+          -0.0363,
+          0.0489
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0132,
+          0.0266
+        ],
+        "ci_TPR1_delta": [
+          0.0393,
+          0.1184
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0004,
+          0.0046
+        ],
+        "ci_TPR1_delta": [
+          -0.0096,
+          0.0869
+        ]
+      }
+    },
+    "AutoAttack+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0042,
+          0.0097
+        ],
+        "ci_TPR1_delta": [
+          0.0727,
+          0.1692
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0039,
+          0.012
+        ],
+        "ci_TPR1_delta": [
+          0.0214,
+          0.1549
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0023,
+          0.0059
+        ],
+        "ci_TPR1_delta": [
+          0.041,
+          0.1108
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0053,
+          0.0112
+        ],
+        "ci_TPR1_delta": [
+          0.0954,
+          0.2063
+        ]
+      }
+    },
+    "PGD+C&W+AutoAttack": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.004,
+          0.0089
+        ],
+        "ci_TPR1_delta": [
+          0.0137,
+          0.139
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0072,
+          0.0153
+        ],
+        "ci_TPR1_delta": [
+          0.023,
+          0.1596
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0036,
+          0.0083
+        ],
+        "ci_TPR1_delta": [
+          0.0228,
+          0.1111
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0145,
+          0.0253
+        ],
+        "ci_TPR1_delta": [
+          0.0843,
+          0.263
+        ]
+      }
+    },
+    "PGD+C&W+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0039,
+          0.0087
+        ],
+        "ci_TPR1_delta": [
+          0.0383,
+          0.1256
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0034,
+          0.0103
+        ],
+        "ci_TPR1_delta": [
+          0.0058,
+          0.1249
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0045,
+          0.0106
+        ],
+        "ci_TPR1_delta": [
+          0.0543,
+          0.1386
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0035,
+          0.0088
+        ],
+        "ci_TPR1_delta": [
+          0.0485,
+          0.1512
+        ]
+      }
+    },
+    "PGD+AutoAttack+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0051,
+          0.0103
+        ],
+        "ci_TPR1_delta": [
+          0.059,
+          0.1658
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0038,
+          0.0129
+        ],
+        "ci_TPR1_delta": [
+          0.0145,
+          0.189
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0047,
+          0.0097
+        ],
+        "ci_TPR1_delta": [
+          0.0579,
+          0.1595
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0081,
+          0.0152
+        ],
+        "ci_TPR1_delta": [
+          0.0884,
+          0.2321
+        ]
+      }
+    },
+    "C&W+AutoAttack+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0031,
+          0.0081
+        ],
+        "ci_TPR1_delta": [
+          0.0196,
+          0.0905
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0023,
+          0.009
+        ],
+        "ci_TPR1_delta": [
+          -0.0132,
+          0.0792
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.003,
+          0.0069
+        ],
+        "ci_TPR1_delta": [
+          0.0237,
+          0.0956
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.003,
+          0.0079
+        ],
+        "ci_TPR1_delta": [
+          0.027,
+          0.1379
+        ]
+      }
+    },
+    "PGD+C&W+AutoAttack+UAP": {
+      "pgd": {
+        "ci_AUROC_delta": [
+          0.0088,
+          0.019
+        ],
+        "ci_TPR1_delta": [
+          0.04,
+          0.1458
+        ]
+      },
+      "cw": {
+        "ci_AUROC_delta": [
+          0.0035,
+          0.0104
+        ],
+        "ci_TPR1_delta": [
+          -0.0155,
+          0.1242
+        ]
+      },
+      "autoattack": {
+        "ci_AUROC_delta": [
+          0.0076,
+          0.0159
+        ],
+        "ci_TPR1_delta": [
+          0.0535,
+          0.1397
+        ]
+      },
+      "uap": {
+        "ci_AUROC_delta": [
+          0.0053,
+          0.0133
+        ],
+        "ci_TPR1_delta": [
+          0.0267,
+          0.1684
+        ]
+      }
+    }
+  }
+}

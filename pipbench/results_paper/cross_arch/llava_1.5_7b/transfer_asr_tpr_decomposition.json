@@ -1,0 +1,25 @@
+{
+  "model": "llava",
+  "n_test": 974,
+  "transfer_asr": 0.1982,
+  "PIP-SVM": {
+    "threshold_at_1pctFPR": 1.0876,
+    "detect_rate_attack_success": 0.0155,
+    "detect_rate_attack_failure": 0.0102,
+    "n_success": 193,
+    "n_failure": 781,
+    "mean_score_success": 0.0373,
+    "mean_score_failure": 0.0145,
+    "mean_score_clean": -0.0101
+  },
+  "StatInv": {
+    "threshold_at_1pctFPR": 4.4272,
+    "detect_rate_attack_success": 0.4145,
+    "detect_rate_attack_failure": 0.3611,
+    "n_success": 193,
+    "n_failure": 781,
+    "mean_score_success": 4.0472,
+    "mean_score_failure": 2.7656,
+    "mean_score_clean": -9.1254
+  }
+}

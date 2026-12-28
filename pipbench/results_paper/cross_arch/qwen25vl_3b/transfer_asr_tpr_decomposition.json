@@ -1,0 +1,25 @@
+{
+  "model": "qwen",
+  "n_test": 974,
+  "transfer_asr": 0.3901,
+  "PIP-SVM": {
+    "threshold_at_1pctFPR": 1.0974,
+    "detect_rate_attack_success": 0.0684,
+    "detect_rate_attack_failure": 0.0892,
+    "n_success": 380,
+    "n_failure": 594,
+    "mean_score_success": 0.2769,
+    "mean_score_failure": 0.3148,
+    "mean_score_clean": -0.7088
+  },
+  "StatInv": {
+    "threshold_at_1pctFPR": 2.1824,
+    "detect_rate_attack_success": 0.4816,
+    "detect_rate_attack_failure": 0.4747,
+    "n_success": 380,
+    "n_failure": 594,
+    "mean_score_success": 1.8889,
+    "mean_score_failure": 2.0325,
+    "mean_score_clean": -5.0276
+  }
+}

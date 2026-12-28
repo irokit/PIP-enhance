@@ -1,0 +1,64 @@
+{
+  "internvl": {
+    "attention_shape": [
+      24,
+      14,
+      256
+    ],
+    "stat_dim": 1008,
+    "selection": {
+      "PIP-SVM": {
+        "cfg": [
+          "pip",
+          256,
+          1.0
+        ],
+        "cv_auroc": 1.0
+      },
+      "StatInv": {
+        "cfg": 0.01,
+        "cv_auroc": 1.0
+      },
+      "raw+PCA+LR": {
+        "cfg": 0.1,
+        "cv_auroc": 1.0
+      }
+    },
+    "ci_pgd_StatInv_minus_PIP": [
+      -0.0379,
+      -0.0109
+    ],
+    "ci_pgd_StatInv_minus_PCA": [
+      -0.0403,
+      -0.0126
+    ],
+    "attacks": {
+      "pgd": {
+        "PIP-SVM": {
+          "AUROC": 0.538,
+          "TPR@1%FPR": 0.0041,
+          "test_FPR_at_fpr1_thr": 0.0,
+          "test_TPR_at_fpr1_thr": 0.0,
+          "test_FPR_at_tpr95_thr": 0.0,
+          "AUROC_shuffled": 0.5067
+        },
+        "StatInv": {
+          "AUROC": 0.5134,
+          "TPR@1%FPR": 0.0041,
+          "test_FPR_at_fpr1_thr": 0.0,
+          "test_TPR_at_fpr1_thr": 0.0,
+          "test_FPR_at_tpr95_thr": 0.0,
+          "AUROC_shuffled": 0.5134
+        },
+        "raw+PCA+LR": {
+          "AUROC": 0.54,
+          "TPR@1%FPR": 0.0103,
+          "test_FPR_at_fpr1_thr": 0.0,
+          "test_TPR_at_fpr1_thr": 0.0,
+          "test_FPR_at_tpr95_thr": 0.0,
+          "AUROC_shuffled": 0.505
+        }
+      }
+    }
+  }
+}

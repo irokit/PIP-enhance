@@ -1,0 +1,22 @@
+{
+  "model_dir": "llava_1.5_7b",
+  "feature_suffix": "own_pip",
+  "shuffle_seed": 42,
+  "n_test": 195,
+  "PIP-SVM": {
+    "clean": 0.973,
+    "shuffled": 0.9528
+  },
+  "raw+PCA+LR": {
+    "clean": 0.9699,
+    "shuffled": 0.9439
+  },
+  "StatInv": {
+    "clean": 0.9967,
+    "shuffled": 0.9967
+  },
+  "mean-only": {
+    "clean": 0.9324,
+    "shuffled": 0.9324
+  }
+}

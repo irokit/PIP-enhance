@@ -1,0 +1,149 @@
+{
+  "n_train": 1044,
+  "n_common_test": 54,
+  "train_source_counts": {
+    "pgd": 300,
+    "cw": 151,
+    "multi": 593
+  },
+  "rows": {
+    "pgd": {
+      "n_test": 54,
+      "StatInv": {
+        "AUROC": 0.9441,
+        "TPR": 0.8333,
+        "FPR": 0.0741,
+        "P@10:1": 0.5294,
+        "F1@10:1": 0.6475,
+        "TPR@1%FPR": 0.0,
+        "TPR@2%FPR": 0.1667
+      },
+      "Flan_PIP_SVM": {
+        "AUROC": 0.9383,
+        "TPR": 0.9444,
+        "FPR": 0.2593,
+        "P@10:1": 0.267,
+        "F1@10:1": 0.4163,
+        "TPR@1%FPR": 0.0,
+        "TPR@2%FPR": 0.1111
+      },
+      "Flan_PCA64_LR": {
+        "AUROC": 0.9167,
+        "TPR": 0.9444,
+        "FPR": 0.463,
+        "P@10:1": 0.1694,
+        "F1@10:1": 0.2873,
+        "TPR@1%FPR": 0.1481,
+        "TPR@2%FPR": 0.2963
+      }
+    },
+    "cw": {
+      "n_test": 54,
+      "StatInv": {
+        "AUROC": 0.9084,
+        "TPR": 0.5741,
+        "FPR": 0.0741,
+        "P@10:1": 0.4366,
+        "F1@10:1": 0.496,
+        "TPR@1%FPR": 0.0185,
+        "TPR@2%FPR": 0.037
+      },
+      "Flan_PIP_SVM": {
+        "AUROC": 0.8827,
+        "TPR": 0.8148,
+        "FPR": 0.2593,
+        "P@10:1": 0.2391,
+        "F1@10:1": 0.3697,
+        "TPR@1%FPR": 0.0185,
+        "TPR@2%FPR": 0.0741
+      },
+      "Flan_PCA64_LR": {
+        "AUROC": 0.8515,
+        "TPR": 0.9074,
+        "FPR": 0.463,
+        "P@10:1": 0.1639,
+        "F1@10:1": 0.2776,
+        "TPR@1%FPR": 0.0185,
+        "TPR@2%FPR": 0.1111
+      }
+    },
+    "autoattack": {
+      "n_test": 54,
+      "StatInv": {
+        "AUROC": 0.951,
+        "TPR": 0.9074,
+        "FPR": 0.0741,
+        "P@10:1": 0.5506,
+        "F1@10:1": 0.6853,
+        "TPR@1%FPR": 0.0926,
+        "TPR@2%FPR": 0.2407
+      },
+      "Flan_PIP_SVM": {
+        "AUROC": 0.9338,
+        "TPR": 0.9444,
+        "FPR": 0.2593,
+        "P@10:1": 0.267,
+        "F1@10:1": 0.4163,
+        "TPR@1%FPR": 0.0185,
+        "TPR@2%FPR": 0.2407
+      },
+      "Flan_PCA64_LR": {
+        "AUROC": 0.9479,
+        "TPR": 0.9815,
+        "FPR": 0.463,
+        "P@10:1": 0.1749,
+        "F1@10:1": 0.2969,
+        "TPR@1%FPR": 0.2222,
+        "TPR@2%FPR": 0.537
+      }
+    },
+    "uap": {
+      "n_test": 54,
+      "StatInv": {
+        "AUROC": 0.9081,
+        "TPR": 0.6111,
+        "FPR": 0.0741,
+        "P@10:1": 0.4521,
+        "F1@10:1": 0.5197,
+        "TPR@1%FPR": 0.0,
+        "TPR@2%FPR": 0.0185
+      },
+      "Flan_PIP_SVM": {
+        "AUROC": 0.8546,
+        "TPR": 0.8333,
+        "FPR": 0.2593,
+        "P@10:1": 0.2432,
+        "F1@10:1": 0.3766,
+        "TPR@1%FPR": 0.0,
+        "TPR@2%FPR": 0.037
+      },
+      "Flan_PCA64_LR": {
+        "AUROC": 0.7767,
+        "TPR": 0.8333,
+        "FPR": 0.463,
+        "P@10:1": 0.1525,
+        "F1@10:1": 0.2579,
+        "TPR@1%FPR": 0.0,
+        "TPR@2%FPR": 0.0556
+      }
+    }
+  },
+  "permutation": {
+    "pgd": {
+      "StatInv_shuffled": 0.9441,
+      "PIP_SVM_shuffled": 0.4023
+    },
+    "cw": {
+      "StatInv_shuffled": 0.9084,
+      "PIP_SVM_shuffled": 0.4071
+    },
+    "autoattack": {
+      "StatInv_shuffled": 0.951,
+      "PIP_SVM_shuffled": 0.3714
+    },
+    "uap": {
+      "StatInv_shuffled": 0.9081,
+      "PIP_SVM_shuffled": 0.4595
+    }
+  }
+}

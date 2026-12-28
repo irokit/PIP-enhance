@@ -1,0 +1,40 @@
+{
+  "model_dir": "qwen25vl_3b",
+  "cfg": {
+    "d": 8,
+    "epochs": 10,
+    "C": 0.1
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "AUROC": 0.9841,
+      "TPR@1%FPR": 0.5502
+    },
+    {
+      "seed": 1,
+      "AUROC": 0.9784,
+      "TPR@1%FPR": 0.461
+    },
+    {
+      "seed": 2,
+      "AUROC": 0.9841,
+      "TPR@1%FPR": 0.5762
+    }
+  ],
+  "seeds_list": [
+    0,
+    1,
+    2
+  ],
+  "AUROC_mean": 0.9822,
+  "AUROC_std": 0.0033,
+  "AUROC_min": 0.9784,
+  "AUROC_max": 0.9841,
+  "TPR@1%FPR_mean": 0.5291,
+  "TPR@1%FPR_std": 0.0604,
+  "StatInv_ref": {
+    "AUROC": 0.9909,
+    "TPR@1%FPR": 0.7435
+  }
+}

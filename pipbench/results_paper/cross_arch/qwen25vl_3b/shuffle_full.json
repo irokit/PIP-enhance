@@ -1,0 +1,30 @@
+{
+  "model_dir": "qwen25vl_3b",
+  "feature_suffix": "own_pip",
+  "attention_shape": [
+    36,
+    16,
+    256
+  ],
+  "shuffle_seed": 42,
+  "n": 974,
+  "n_test": 195,
+  "PIP-SVM": {
+    "pca_dim": 256,
+    "clean": 0.9423,
+    "shuffled": 0.4915
+  },
+  "raw+PCA+LR": {
+    "pca_dim": 256,
+    "clean": 0.9368,
+    "shuffled": 0.5264
+  },
+  "StatInv": {
+    "clean": 0.9788,
+    "shuffled": 0.9788
+  },
+  "mean-only": {
+    "clean": 0.8627,
+    "shuffled": 0.4676
+  }
+}

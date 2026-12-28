@@ -1,0 +1,42 @@
+{
+  "pgd": {
+    "four_minus_single_same": [
+      -0.0025,
+      -0.0009
+    ],
+    "four_minus_single_pgd": [
+      -0.0027,
+      -0.0009
+    ]
+  },
+  "cw": {
+    "four_minus_single_same": [
+      -0.0079,
+      -0.0029
+    ],
+    "four_minus_single_pgd": [
+      0.0011,
+      0.0073
+    ]
+  },
+  "autoattack": {
+    "four_minus_single_same": [
+      -0.0018,
+      -0.0004
+    ],
+    "four_minus_single_pgd": [
+      -0.0017,
+      -0.0004
+    ]
+  },
+  "uap": {
+    "four_minus_single_same": [
+      -0.008,
+      -0.004
+    ],
+    "four_minus_single_pgd": [
+      0.0103,
+      0.0187
+    ]
+  }
+}
