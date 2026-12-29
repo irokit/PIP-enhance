@@ -21,10 +21,11 @@ pip/prelim/annotation/
 PAPER_DRAFT.before_restructure.bak
 
 # LaTeX build artifacts
-paper_scilatex.aux
-paper_scilatex.log
-paper_scilatex.out
-paper_scilatex.xdv
-paper_scilatex.fls
-paper_scilatex.fdb_latexmk
-paper_scilatex.synctex.gz
+*.aux
+*.log
+*.out
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store

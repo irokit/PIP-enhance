@@ -23,7 +23,7 @@ pipbench/
 
 ## 复现说明
 
-- 论文主文件为根目录 `paper_scilatex.tex`，编译命令：
-  `xelatex -interaction=nonstopmode paper_scilatex.tex`（连编两次，或用 `latexmk -xelatex paper_scilatex.tex`）。
+- 论文主文件为 `IEEEtran中文模板/conference_041818.tex`（IEEEtran 中文模板，CTEX + Fandol），在该目录下编译命令：
+  `xelatex -interaction=nonstopmode conference_041818.tex`（连编两次以解析交叉引用与参考文献）。
 - 评价指标与统计结果均保存在 `results_paper/` 下，脚本默认读取/写入该目录。
 - 大规模特征缓存（`.npz`、对抗图像等，约 16 GB）未入库；若需从零重跑实验，需按 `pip/` 中的原始复现流程重新生成缓存。

@@ -1,78 +1,52 @@
 % !TeX program = XeLaTeX
-% 中文科技论文模板：ctexart + Fandol 字体 + 三线表 + 规范章节结构
-\documentclass[UTF8,fontset=fandol,zihao=5,a4paper]{ctexart}
-\usepackage[margin=2.2cm,top=2.5cm,bottom=2.2cm]{geometry}
-\linespread{1.15}
-% 一级标题左对齐（ctexart 中文方案默认居中）
-\ctexset{section={format=\Large\bfseries}}
-% 去除页眉（默认 headings 会在左页眉显示章节号与章节名）
-\pagestyle{empty}
-% 摘要环境与正文同字号、同左边界；关键词与摘要正文对齐且同字号
-\makeatletter
-\renewenvironment{abstract}{%
-  \par\vspace{2pt}\begin{center}{\bfseries\abstractname}\end{center}\vspace{2pt}%
-  \noindent\ignorespaces
-}{\par\vspace{4pt}}
-\makeatother
-\renewcommand{\abstractname}{摘要}
-\renewcommand{\refname}{参考文献}
-\renewcommand{\appendixname}{附录}
-\usepackage{amsmath,amssymb,bm}
+% IEEEtran 中文会议模板（CTEX + Fandol 字体），迁移自 paper_scilatex.tex
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[UTF8,fontset=fandol,zihao=5]{ctex}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,bm}
 \usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
 \usepackage{booktabs,multirow,array,tabularx}
 \usepackage{float}
 \usepackage{enumitem}
-\usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{2pt}
-\setlength{\emergencystretch}{3em}
-\usepackage{xurl}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{6pt}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% 图注/表注与图/表本体等宽
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf,singlelinecheck=off}
-% 图注/表注按本体自然宽度左对齐排布（不独占整行 \textwidth）
 \DeclareCaptionStyle{floatwidth}[singlelinecheck=off,justification=justified,margin=0pt]{}
 \captionsetup{style=floatwidth}
 \captionsetup[table]{font=footnotesize}
 \captionsetup[figure]{font=small}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
 \renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}\allowbreak}}
-\newlength{\floatbodywidth}
-\newsavebox{\floatbodybox}
-\newcommand{\measurefloatbody}[1]{%
-  \sbox\floatbodybox{\hbox{#1}}%
-  \setlength{\floatbodywidth}{\wd\floatbodybox}%
-  \usebox\floatbodybox%
+\begin{document}
+
+\title{StatInv：面向 LVLM 对抗样本检测的注意力统计量不变表示}
+
+\author{\IEEEauthorblockN{贾曲歌}
+\IEEEauthorblockA{人工智能安全课程项目论文}
 }
 
-
-\title{StatInv：面向 LVLM 对抗样本检测的\\注意力统计量不变表示}
-\author{贾曲歌}
-\makeatletter
-\renewcommand{\@maketitle}{%
-  \newpage\null\vskip 2em
-  \begin{center}%
-    {\LARGE\bfseries \@title\par}%
-    \vskip 1.5em
-    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}%
-    \vskip 0.6em
-    {\normalsize \@date\par}%
-  \end{center}\par\vskip 1.5em
-}%
-\makeatother
-
-\begin{document}
 \maketitle
 
 \begin{abstract}
 大型视觉语言模型（LVLM）的对抗样本检测是安全部署的基础问题。PIP\cite{pip} 通过无关 probe question 的注意力模式训练 SVM，但将 $L\times H\times T$ 注意力张量直接摊平，把无固定语义顺序的视觉 token 索引当作固定坐标，既难以适配 token 数随分辨率变化的现代模型，也引入伪坐标依赖。本文提出 StatInv：对每个 $(layer,head)$ 沿视觉 token 轴取 max / mean / entropy 三个对称统计量，得到与 $T$ 无关、严格排列不变的 $3LH$ 维表示，接标准化逻辑回归。在 InstructBLIP-Vicuna-7B 上复现 PIP 主实验（98.75\% accuracy、98.50\% adversarial recall），并以 PGD-only 训练在四种攻击共有的 974 张测试图像上将 AUROC 从 PIP-SVM 的 0.9921/0.9624/0.9953/0.9433 提升至 0.9990/0.9833/0.9996/0.9787，统一 1\% FPR 下的 TPR 提升 +0.048 至 +0.240（1000 次配对 bootstrap 的 95\% CI 均不跨 0）。机制消融与等维 PCA/DeepSets 对照表明：在固定 Q-Former 干净顺序下，等维坐标固定基线已可匹配甚至略超 StatInv，相对 PIP-SVM 的 AUROC 增益主要来自降维与正则化，具体统计矩的选择次要；StatInv 不可替代的价值在于严格置换不变性（打乱后坐标固定基线跌至 0.38--0.49，StatInv 严格不变）与不随视觉 token 数 $T$ 变化的固定维度表示，并在四个现代架构上相对最优坐标固定基线取得统计显著的检测增益（AUROC 0.9495/0.9788/0.9967/0.9992）。
-
-\noindent\textbf{关键词：}大型视觉语言模型；对抗样本检测；排列不变表示；注意力模式
-
 \end{abstract}
+
+\begin{IEEEkeywords}
+大型视觉语言模型；对抗样本检测；排列不变表示；注意力模式
+\end{IEEEkeywords}
 
 \section{引言}
 
@@ -195,8 +169,8 @@ D_{\mathrm{StatInv}}(I,Q_p)=w^\top \Phi(a(I,Q_p))+b.
 
 \begin{figure}[htbp]
 \centering
-\measurefloatbody{%
-\includegraphics[width=0.95\textwidth]{pipbench/figures/fig12_attention_symmetric_readout.png}}
+\resizebox{\columnwidth}{!}{%
+\includegraphics[width=\columnwidth]{../pipbench/figures/fig12_attention_symmetric_readout.png}}
 \caption{视觉 token 注意力剖面与对称读出的置换不变性。（a）单个 $(layer,head)$ 通道上 clean / PGD 的 32 维 token 索引剖面，呈高方差锯齿状；（b）974 张共同测试图像上 1024 个通道的 max / mean / entropy 均值对比，对抗扰动带来一致的分布位移；（c）同一统计量在固定随机 token 置换前后位移不变（数值误差 $<5\times10^{-7}$），而坐标固定特征会崩溃。}
 \label{fig:mech}
 \end{figure}
@@ -258,9 +232,9 @@ AutoAttack\cite{autoattack} 是面向本项目的简化实现，不等同于官�
 \centering
 \caption{PGD-only 训练下 PIP-SVM 与 StatInv 的统一 FPR 对比（974 张共同测试图像）}
 \label{tab:main}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
 \multirow{2}{*}{训练设置} & \multirow{2}{*}{测试攻击} & \multicolumn{2}{c}{AUROC} & \multicolumn{2}{c}{TPR@1\%FPR} & \multicolumn{2}{c}{TPR@2\%FPR} \\
@@ -275,13 +249,13 @@ PGD-only & PGD & 0.9921 & \textbf{0.9990} & 0.9076 & \textbf{0.9846} & 0.9363 & 
 \end{tabular}}
 \setlength{\tabcolsep}{6pt}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash 均为 PGD-only 训练（3000 clean 对 + 3000 PGD 对抗对）；实现与数据路径见附录 A.4。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 均为 PGD-only 训练（3000 clean 对 + 3000 PGD 对抗对）；实现与数据路径见附录 A.4。}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\measurefloatbody{%
-\includegraphics[width=0.55\textwidth]{pipbench/figures/fig5_statinv_matched_fpr_pgd.png}}
+\resizebox{\columnwidth}{!}{%
+\includegraphics[width=0.95\columnwidth]{../pipbench/figures/fig5_statinv_matched_fpr_pgd.png}}
 \caption{PGD-only 训练下 StatInv 与 PIP-SVM 在统一 1\% FPR 下的 TPR 对比；UAP 上的提升最大（+0.240）。}
 \label{fig:pgd_fpr}
 \end{figure}
@@ -310,10 +284,10 @@ PGD-only & PGD & 0.9921 & \textbf{0.9990} & 0.9076 & \textbf{0.9846} & 0.9363 & 
 \centering
 \caption{统计量消融与等维 PCA 对照（干净 token 顺序，AUROC，PGD-only 训练）}
 \label{tab:ablation}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm}cccc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.45\columnwidth}cccc}
 \toprule
 特征与分类器（干净顺序） & PGD & C\&W & UAP & AutoAttack \\
 \midrule
@@ -332,16 +306,16 @@ raw + PCA-256\newline + LogisticRegression($C=0.1$) & 0.9974 & 0.9788 & 0.9746 &
 \bottomrule
 \end{tabular}}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash 数据与脚本见附录 A.4 复现说明。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 数据与脚本见附录 A.4 复现说明。}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
 \caption{测试时 token 顺序打乱对照（固定随机置换，AUROC，PGD-only 训练）}
 \label{tab:shuffle1}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 检测器 & PGD & C\&W & UAP & AutoAttack \\
@@ -352,13 +326,13 @@ raw + PCA-3072 + LR（等维对照） & 0.4040 & 0.4031 & 0.4202 & 0.3849 \\
 \bottomrule
 \end{tabular}}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash 固定随机置换下仅打乱测试时 32 个 visual query token 轴；StatInv 严格不变（数值误差 $<5\times10^{-7}$），坐标固定基线崩溃至 0.38--0.49。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 固定随机置换下仅打乱测试时 32 个 visual query token 轴；StatInv 严格不变（数值误差 $<5\times10^{-7}$），坐标固定基线崩溃至 0.38--0.49。}
 \end{table}
 
 \begin{figure}[!htbp]
 \centering
-\measurefloatbody{%
-\includegraphics[width=0.72\textwidth]{pipbench/figures/fig11_statinv_ablation.png}}
+\resizebox{\columnwidth}{!}{%
+\includegraphics[width=\columnwidth]{../pipbench/figures/fig11_statinv_ablation.png}}
 \caption{统计量消融与等维 PCA 对照相对 PIP-SVM 的 AUROC 变化。等维 PCA-3072+LR 在干净顺序下可匹配甚至超过 StatInv，但打乱后跌至 0.38--0.42，说明不变性只能由对称归约带来。}
 \label{fig:ablation}
 \end{figure}
@@ -376,10 +350,10 @@ raw + PCA-3072 + LR（等维对照） & 0.4040 & 0.4031 & 0.4202 & 0.3849 \\
 \centering
 \caption{跨架构总表（PIP 一致的自身 PGD 协议；974 张共同测试图像，779 训练 / 195 测试）}
 \label{tab:cross}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
-\begin{tabular}{p{4.9cm}lcccc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{p{0.34\columnwidth}lcccc}
 \toprule
 模型（注意力形状；raw $\to$ StatInv；ASR） & 检测器 & AUROC & TPR@1\% & 打乱后 & 95\% CI \\
 \midrule
@@ -407,7 +381,7 @@ raw + PCA-3072 + LR（等维对照） & 0.4040 & 0.4031 & 0.4202 & 0.3849 \\
 \end{tabular}}
 \setlength{\tabcolsep}{6pt}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash LLaVA-1.5 有 972/974 张图像成功生成自身 PGD 样本（2 张因显存溢出跳过）。95\% bootstrap CI 为 StatInv 减去各模型最优坐标固定基线的配对 AUROC 差值；前三模型基线为 PIP-SVM，InternVL3.5-4B 为 raw+PCA-256+LR。细节见附录表 \ref{tab:app_cross}。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash LLaVA-1.5 有 972/974 张图像成功生成自身 PGD 样本（2 张因显存溢出跳过）。95\% bootstrap CI 为 StatInv 减去各模型最优坐标固定基线的配对 AUROC 差值；前三模型基线为 PIP-SVM，InternVL3.5-4B 为 raw+PCA-256+LR。细节见附录表 \ref{tab:app_cross}。}
 \end{table}
 
 在四个非 Vicuna 架构上，StatInv 相对最优坐标固定基线的 AUROC 增益依次为 $+0.1414$（BLIP-2）、$+0.0365$（Qwen2.5-VL）、$+0.0237$（LLaVA-1.5）与 $+0.0025$（InternVL3.5-4B），95\% bootstrap CI 均不跨 0；token 打乱后 StatInv 严格不变，表 \ref{tab:cross} 中对应最优坐标固定基线分别降至 0.5875、0.4915、0.9528 与 0.8280；附录表 \ref{tab:shuffle} 在统一协议下给出完整干净/打乱对照。这说明坐标依赖广泛存在，但对称归约带来的增益幅度受模型与攻击条件影响，不能简单归因于“token 轴越长差距越大”。
@@ -423,9 +397,9 @@ raw + PCA-3072 + LR（等维对照） & 0.4040 & 0.4031 & 0.4202 & 0.3849 \\
 \centering
 \caption{ASR 匹配与仅成功攻击子集的 AUROC（匹配 ASR $=0.1795$，200 次子采样均值）}
 \label{tab:asr}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{l c ccc}
 \toprule
 \multirow{2}{*}{模型} & \multirow{2}{*}{测试集 ASR} & \multicolumn{3}{c}{AUROC（全量 / 仅成功 / 匹配）} \\
@@ -439,7 +413,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 \bottomrule
 \end{tabular}}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash 注：每格三行依次为全量 / 仅成功攻击 / 匹配 ASR 的 AUROC。与表 \ref{tab:cross} 使用同一批已保存特征与 CV 最优超参；重算逐图像成功标签时 80/20 划分的索引数组略有不同，因此 LLaVA 与 InternVL3.5 的个别全量 AUROC 与表 \ref{tab:cross} 相差 0.000--0.005，不影响同模型内的相对结论。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 注：每格三行依次为全量 / 仅成功攻击 / 匹配 ASR 的 AUROC。与表 \ref{tab:cross} 使用同一批已保存特征与 CV 最优超参；重算逐图像成功标签时 80/20 划分的索引数组略有不同，因此 LLaVA 与 InternVL3.5 的个别全量 AUROC 与表 \ref{tab:cross} 相差 0.000--0.005，不影响同模型内的相对结论。}
 \end{table}
 
 可以看到，四模型上 StatInv 在仅成功攻击与匹配 ASR 条件下均保持对最优坐标固定基线的优势：BLIP-2 0.9486 vs 0.8030、Qwen2.5-VL 0.9706 vs 0.9495、LLaVA-1.5 0.9996 vs 0.9616、InternVL3.5-4B 0.9992 vs 0.9970。仅成功攻击子集与全量 AUROC 差距很小（最大 0.0161，LLaVA 的 PIP-SVM），说明表 \ref{tab:cross} 的相对结论并非由“攻击失败样本混入”造成；但跨模型绝对数值受 ASR 影响明显，故不同模型之间只宜比较同模型内的检测器差值。这与 PIP\cite{pip} 原文 \S5.4 一致：必须在每个目标模型自身 loss 上优化对抗图像，跨模型迁移扰动会因视觉前端与梯度方向不匹配而低估所有检测器的可分性。
@@ -550,7 +524,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 \caption{四种攻击的配置（主模型 InstructBLIP-Vicuna-7B）}
 \label{tab:attacks}
 \footnotesize
-\measurefloatbody{%
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{ll}
 \toprule
 攻击 & 配置 \\
@@ -579,12 +553,12 @@ UAP\cite{uap} & 共享通用扰动，在少量训练图像上拟合后应用到�
 \centering
 \caption{各模型 TPR@1\%FPR、容量感知校准与训练池 5 折 CV AUROC}
 \label{tab:app_cross}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1pt}
 \footnotesize
-\measurefloatbody{%
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.6cm}ccccc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\columnwidth}>{\raggedright\arraybackslash}p{0.22\columnwidth}ccccc}
 \toprule
-模型 & 检测器 & \shortstack{AUROC\\(自身PGD)} & \shortstack{TPR\\@1\%FPR} & \shortstack{训练池\\TPR@fpr1} & \shortstack{测试集\\FPR@fpr1} & \shortstack{训练池\\CV AUROC} \\
+模型 & 检测器 & \shortstack{AUROC\\\fontsize{6}{7}\selectfont(自身PGD)} & \shortstack{TPR\\\fontsize{6}{7}\selectfont@1\%FPR} & \shortstack{训练池\\\fontsize{6}{7}\selectfont TPR@fpr1} & \shortstack{测试集\\\fontsize{6}{7}\selectfont FPR@fpr1} & \shortstack{训练池\\\fontsize{6}{7}\selectfont CV AUROC} \\
 \midrule
 BLIP-2 & PIP-SVM & 0.8081 & 0.1026 & 0.3222 & 0.0256 & 0.8125 \\
 BLIP-2 & raw+PCA+LR（等维 216） & 0.7924 & 0.0872 & 0.4069 & 0.0513 & 0.8029 \\
@@ -615,10 +589,10 @@ InternVL3.5-4B & StatInv & 0.9992 & 0.9692 & 1.0000 & 0.0359 & 1.0000 \\
 \centering
 \caption{跨架构模型上五类检测头的干净/打乱 AUROC 与 DeepSets 多种子方差（自身 PGD，195 张测试图像；打乱为固定随机种子 42 的测试时 token 置换）}
 \label{tab:shuffle}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
 \footnotesize
-\measurefloatbody{%
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}ccccc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}ccccc}
 \toprule
 模型 & 检测器 & 干净 & 打乱后 & 变化 & DeepSets 3 种子 \\
 \midrule
@@ -641,13 +615,13 @@ InternVL3.5-4B & DeepSets（3 种子） & -- & -- & -- & $0.9998\pm0.0001$ \\
 \end{tabular}}
 \setlength{\tabcolsep}{6pt}
 \vspace{2pt}
-\parbox[t]{\floatbodywidth}{\footnotesize \raggedright\arraybackslash 注：干净/打乱对照仅报告 BLIP-2 与 Qwen2.5-VL，其数值与表 \ref{tab:cross}、表 \ref{tab:app_cross} 完全一致；LLaVA-1.5 与 InternVL3.5-4B 的干净列在同协议复算下分别为 PIP-SVM 0.9730 / 0.9956、raw+PCA+LR 0.9699 / 0.9967、mean-only 0.9324 / 0.9917、StatInv 0.9967 / 0.9992（见表 \ref{tab:cross}），打乱对照见该表；此处仅列出 DeepSets 3 个随机种子（0/1/2）的均值 $\pm$ 标准差。StatInv 在任意 token 置换下统计量严格不变（数值误差 $<5\times10^{-7}$）。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 注：干净/打乱对照仅报告 BLIP-2 与 Qwen2.5-VL，其数值与表 \ref{tab:cross}、表 \ref{tab:app_cross} 完全一致；LLaVA-1.5 与 InternVL3.5-4B 的干净列在同协议复算下分别为 PIP-SVM 0.9730 / 0.9956、raw+PCA+LR 0.9699 / 0.9967、mean-only 0.9324 / 0.9917、StatInv 0.9967 / 0.9992（见表 \ref{tab:cross}），打乱对照见该表；此处仅列出 DeepSets 3 个随机种子（0/1/2）的均值 $\pm$ 标准差。StatInv 在任意 token 置换下统计量严格不变（数值误差 $<5\times10^{-7}$）。}
 \end{table}
 \setlength{\tabcolsep}{6pt}
 
 \subsection{复现说明与工件清单}
 
-正文结果工件位于 \code{pipbench/results\_paper/}，图示与脚本位于 \code{pipbench/figures/}、\code{pipbench/scripts/}：
+正文结果工件位于 \code{pipbench/results\_paper/}，图示与脚本位于 \code{../pipbench/figures/}、\code{pipbench/scripts/}：
 
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
 \item \textbf{主实验与统计检验}：\code{equal\_budget\_grid/} 中 \code{matched\_fpr.json}（同 FPR 指标）与 \code{bootstrap\_ci.json}（配对 bootstrap）；\code{statinv\_grid/} 中 \code{ablation\_diag.json}（消融）与 \code{equal\_dim\_control\_bootstrap.json}（等维 PCA 对照）；
