@@ -34,9 +34,7 @@
 
 \title{StatInv：面向 LVLM 对抗样本检测的注意力统计量不变表示}
 
-\author{\IEEEauthorblockN{贾曲歌}
-\IEEEauthorblockA{人工智能安全课程项目论文}
-}
+\author{\IEEEauthorblockN{贾曲歌}}
 
 \maketitle
 
@@ -92,7 +90,7 @@ LVLM 同时包含视觉与文本分支，检测时还需要控制额外推理成
 
 \item 在 BLIP-2+OPT-2.7B、Qwen2.5-VL-3B、LLaVA-1.5-7B 与 InternVL3.5-4B 四个现代架构上，按 PIP \S5.4 协议为每个模型分别优化自身 PGD 对抗图像，验证 StatInv 相对坐标固定基线的优势可迁移，并用等维 PCA 对照与 token 顺序打乱测试分析收益来源；
 
-\item 用 Q-Former 因果 patching 解释 attention 检测信号的来源，并整理可复现的 \code{pipbench} 实验流程（完整工件清单见附录 A.4）。
+\item 用 Q-Former 因果 patching 解释 attention 检测信号的来源，并整理可复现的 \code{pipbench} 实验流程。
 
 \end{enumerate}
 
@@ -249,7 +247,7 @@ PGD-only & PGD & 0.9921 & \textbf{0.9990} & 0.9076 & \textbf{0.9846} & 0.9363 & 
 \end{tabular}}
 \setlength{\tabcolsep}{6pt}
 \vspace{2pt}
-\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 均为 PGD-only 训练（3000 clean 对 + 3000 PGD 对抗对）；实现与数据路径见附录 A.4。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 均为 PGD-only 训练（3000 clean 对 + 3000 PGD 对抗对）。}
 \end{table}
 
 \begin{figure}[H]
@@ -306,7 +304,7 @@ raw + PCA-256\newline + LogisticRegression($C=0.1$) & 0.9974 & 0.9788 & 0.9746 &
 \bottomrule
 \end{tabular}}
 \vspace{2pt}
-\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 数据与脚本见附录 A.4 复现说明。}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 数据与脚本见 \code{pipbench}。}
 \end{table}
 
 \begin{table}[!htbp]
@@ -386,12 +384,12 @@ raw + PCA-3072 + LR（等维对照） & 0.4040 & 0.4031 & 0.4202 & 0.3849 \\
 
 在四个非 Vicuna 架构上，StatInv 相对最优坐标固定基线的 AUROC 增益依次为 $+0.1414$（BLIP-2）、$+0.0365$（Qwen2.5-VL）、$+0.0237$（LLaVA-1.5）与 $+0.0025$（InternVL3.5-4B），95\% bootstrap CI 均不跨 0；token 打乱后 StatInv 严格不变，表 \ref{tab:cross} 中对应最优坐标固定基线分别降至 0.5875、0.4915、0.9528 与 0.8280；附录表 \ref{tab:shuffle} 在统一协议下给出完整干净/打乱对照。这说明坐标依赖广泛存在，但对称归约带来的增益幅度受模型与攻击条件影响，不能简单归因于“token 轴越长差距越大”。
 
-表 \ref{tab:cross} 同时比较了单统计量基线与可学习对称聚合 DeepSets\cite{deepsets}（共享逐 token 网络 $\phi:\mathbb{R}\to\mathbb{R}^{8}$、token 轴求和池化后输出 $3LH$ 维，接 StandardScaler + LR，$d=8$、10 epochs；CV 选定单种子结果列于表 \ref{tab:cross}，三个随机种子的均值 $\pm$ 标准差另列于表 \ref{tab:shuffle}）。在同一 CV 选定协议下，仅用均值在 BLIP-2 与 Qwen2.5-VL 上明显不足（0.7576 / 0.8627）；DeepSets 在大型原生 MLLM 上可追平或略超 StatInv（LLaVA-1.5 0.9969 vs 0.9967；InternVL3.5-4B 0.9997 vs 0.9992），但在小容量 Q-Former 上明显落后（BLIP-2 0.7749 vs 0.9495；Qwen2.5-VL 0.9756 vs 0.9788），其中 BLIP-2 的多种子方差较大（$\pm0.0547$，表 \ref{tab:shuffle}）。这说明固定统计量无需训练、维度严格固定，在小样本 Q-Former 上更稳定，可学习对称聚合在大型原生 MLLM 上则具有同等竞争力；真正起作用的是沿 token 轴的对称归约，而非手选的三个统计矩。脚本见附录 A.4。
+表 \ref{tab:cross} 同时比较了单统计量基线与可学习对称聚合 DeepSets\cite{deepsets}（共享逐 token 网络 $\phi:\mathbb{R}\to\mathbb{R}^{8}$、token 轴求和池化后输出 $3LH$ 维，接 StandardScaler + LR，$d=8$、10 epochs；CV 选定单种子结果列于表 \ref{tab:cross}，三个随机种子的均值 $\pm$ 标准差另列于表 \ref{tab:shuffle}）。在同一 CV 选定协议下，仅用均值在 BLIP-2 与 Qwen2.5-VL 上明显不足（0.7576 / 0.8627）；DeepSets 在大型原生 MLLM 上可追平或略超 StatInv（LLaVA-1.5 0.9969 vs 0.9967；InternVL3.5-4B 0.9997 vs 0.9992），但在小容量 Q-Former 上明显落后（BLIP-2 0.7749 vs 0.9495；Qwen2.5-VL 0.9756 vs 0.9788），其中 BLIP-2 的多种子方差较大（$\pm0.0547$，表 \ref{tab:shuffle}）。这说明固定统计量无需训练、维度严格固定，在小样本 Q-Former 上更稳定，可学习对称聚合在大型原生 MLLM 上则具有同等竞争力；真正起作用的是沿 token 轴的对称归约，而非手选的三个统计矩。
 
 \subsection{攻击成功率混淆控制}
 
 
-四个模型自身 PGD 在 195 张测试图像上的 ASR 并不相同（BLIP-2 0.5641、Qwen2.5-VL 0.3179、LLaVA-1.5 0.1795、InternVL3.5-4B 0.7538），因此表 \ref{tab:cross} 的绝对 AUROC 不能直接横向排名。为剥离攻击强度混淆，本文在 195 张测试图像上重算逐图像成功标签，报告两类 ASR 感知指标（脚本见附录 A.4）：（i）仅成功攻击子集（clean 全部 195 张 vs 仅攻击成功的对抗图像）上的 AUROC；（ii）把每个模型的成功对抗图像随机下采样至最低 ASR $=0.1795$、重复 200 次的匹配 ASR 平均 AUROC。
+四个模型自身 PGD 在 195 张测试图像上的 ASR 并不相同（BLIP-2 0.5641、Qwen2.5-VL 0.3179、LLaVA-1.5 0.1795、InternVL3.5-4B 0.7538），因此表 \ref{tab:cross} 的绝对 AUROC 不能直接横向排名。为剥离攻击强度混淆，本文在 195 张测试图像上重算逐图像成功标签，报告两类 ASR 感知指标：（i）仅成功攻击子集（clean 全部 195 张 vs 仅攻击成功的对抗图像）上的 AUROC；（ii）把每个模型的成功对抗图像随机下采样至最低 ASR $=0.1795$、重复 200 次的匹配 ASR 平均 AUROC。
 
 \begin{table}[!htbp]
 \centering
@@ -512,9 +510,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 
 \end{thebibliography}
 
-\appendix
-
-\section{补充材料}
+\appendices
 
 
 \subsection{四种攻击的详细配置}
@@ -618,18 +614,5 @@ InternVL3.5-4B & DeepSets（3 种子） & -- & -- & -- & $0.9998\pm0.0001$ \\
 \parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 注：干净/打乱对照仅报告 BLIP-2 与 Qwen2.5-VL，其数值与表 \ref{tab:cross}、表 \ref{tab:app_cross} 完全一致；LLaVA-1.5 与 InternVL3.5-4B 的干净列在同协议复算下分别为 PIP-SVM 0.9730 / 0.9956、raw+PCA+LR 0.9699 / 0.9967、mean-only 0.9324 / 0.9917、StatInv 0.9967 / 0.9992（见表 \ref{tab:cross}），打乱对照见该表；此处仅列出 DeepSets 3 个随机种子（0/1/2）的均值 $\pm$ 标准差。StatInv 在任意 token 置换下统计量严格不变（数值误差 $<5\times10^{-7}$）。}
 \end{table}
 \setlength{\tabcolsep}{6pt}
-
-\subsection{复现说明与工件清单}
-
-正文结果工件位于 \code{pipbench/results\_paper/}，图示与脚本位于 \code{../pipbench/figures/}、\code{pipbench/scripts/}：
-
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-\item \textbf{主实验与统计检验}：\code{equal\_budget\_grid/} 中 \code{matched\_fpr.json}（同 FPR 指标）与 \code{bootstrap\_ci.json}（配对 bootstrap）；\code{statinv\_grid/} 中 \code{ablation\_diag.json}（消融）与 \code{equal\_dim\_control\_bootstrap.json}（等维 PCA 对照）；
-\item \textbf{跨架构检测头与攻击评估}：\code{own\_model\_eval.py}（PIP 一致自身 PGD 协议的五类检测头）、\code{own\_pip\_asr\_matched.py}（ASR 感知指标），逐模型结果存于 \code{own\_model\_results.json}；
-\item \textbf{置换稳健性与多种子检验}：\code{cross\_arch\_shuffle\_full.py} 生成 \code{shuffle\_full.json}，\code{deepsets\_seed\_sweep.py} 生成 \code{deepsets\_seeds.json}（多种子均值 $\pm$ 标准差；\texttt{StatInv\_ref} 为早期复算遗留值，不用于正文）；
-\item \textbf{图示生成}：图 \ref{fig:mech} 由 \code{make\_attention\_stat\_figure.py} 绘制，\code{make\_statinv\_figures.py} 与 \code{make\_ablation\_figures.py} 分别生成图 \ref{fig:pgd_fpr} 与图 \ref{fig:ablation}（\code{equal\_budget\_figures.py} 负责其底层统计计算）。
-\end{itemize}
-
-各结果 JSON 均保存 80/20 划分索引、5 折交叉验证超参与固定随机种子，可直接复算。
 
 \end{document}
