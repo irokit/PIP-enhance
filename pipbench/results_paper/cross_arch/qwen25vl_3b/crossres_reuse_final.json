@@ -1,0 +1,41 @@
+{
+  "n": 200,
+  "n_train": 160,
+  "n_test": 40,
+  "T_lo": 256,
+  "T_hi": 576,
+  "dim": 1728,
+  "C": 0.1,
+  "eps": 0.05,
+  "protocol": "80/20 split seed=0; source CV selects C; frozen LR weights; target clean-only mean/std calibration; source q99 threshold",
+  "results": {
+    "lo->hi": {
+      "within": {
+        "AUROC": 0.9744,
+        "TPR@1%FPR": 0.475,
+        "FPR@q99": 0.175,
+        "TPR@q99": 0.975
+      },
+      "clean_calibrated_reuse": {
+        "AUROC": 0.975,
+        "TPR@1%FPR": 0.875,
+        "FPR@q99": 0.6,
+        "TPR@q99": 1.0
+      }
+    },
+    "hi->lo": {
+      "within": {
+        "AUROC": 0.9938,
+        "TPR@1%FPR": 0.8,
+        "FPR@q99": 0.1,
+        "TPR@q99": 1.0
+      },
+      "clean_calibrated_reuse": {
+        "AUROC": 0.8919,
+        "TPR@1%FPR": 0.325,
+        "FPR@q99": 0.675,
+        "TPR@q99": 1.0
+      }
+    }
+  }
+}
