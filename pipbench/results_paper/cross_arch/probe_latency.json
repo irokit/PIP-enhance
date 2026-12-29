@@ -1,0 +1,23 @@
+{
+  "blip2": {
+    "probe_attention_ms_per_sample": 81.82,
+    "feat_ms_stat": 0.067,
+    "detector_infer_ms_per_sample": 0.0024,
+    "total_detection_ms_per_sample": 81.89,
+    "detector_overhead_pct": 0.08
+  },
+  "qwen": {
+    "probe_attention_ms_per_sample": 163.81,
+    "feat_ms_stat": 0.652,
+    "detector_infer_ms_per_sample": 0.0114,
+    "total_detection_ms_per_sample": 164.47,
+    "detector_overhead_pct": 0.4
+  },
+  "llava": {
+    "probe_attention_ms_per_sample": 143.95,
+    "feat_ms_stat": 2.38,
+    "detector_infer_ms_per_sample": 0.0223,
+    "total_detection_ms_per_sample": 146.35,
+    "detector_overhead_pct": 1.67
+  }
+}
