@@ -39,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-大型视觉语言模型（LVLM）的对抗样本检测是安全部署的基础问题。PIP\cite{pip} 通过无关 probe question 的注意力模式训练 SVM，但将 $L\times H\times T$ 注意力张量直接摊平，把无固定语义顺序的视觉 token 索引当作固定坐标，既难以适配 token 数随分辨率变化的现代模型，也引入伪坐标依赖。本文提出 StatInv：对每个 $(layer,head)$ 沿视觉 token 轴取 max / mean / entropy 三个对称统计量，得到与 $T$ 无关、严格排列不变的 $3LH$ 维表示，接标准化逻辑回归。在 InstructBLIP-Vicuna-7B 上复现 PIP 主实验（98.75\% accuracy、98.50\% adversarial recall），并以 PGD-only 训练在四种攻击共有的 974 张测试图像上将 AUROC 从 PIP-SVM 的 0.9921/0.9624/0.9953/0.9433 提升至 0.9990/0.9833/0.9996/0.9787，统一 1\% FPR 下的 TPR 提升 +0.048 至 +0.240（1000 次配对 bootstrap 的 95\% CI 均不跨 0）。机制消融与等维 PCA/DeepSets 对照表明：在固定 Q-Former 干净顺序下，等维坐标固定基线已可匹配甚至略超 StatInv，相对 PIP-SVM 的 AUROC 增益主要来自降维与正则化，具体统计矩的选择次要；StatInv 不可替代的价值在于严格置换不变性（打乱后坐标固定基线跌至 0.38--0.49，StatInv 严格不变）与不随视觉 token 数 $T$ 变化的固定维度表示，并在四个现代架构上相对最优坐标固定基线取得统计显著的检测增益（AUROC 0.9495/0.9788/0.9967/0.9992）。
+大型视觉语言模型（LVLM）的对抗样本检测是安全部署的基础问题。PIP\cite{pip} 通过无关 probe question 的注意力模式训练 SVM，但将 $L\times H\times T$ 注意力张量直接摊平，把无固定语义顺序的视觉 token 索引当作固定坐标，既难以适配 token 数随分辨率变化的现代模型，也引入了伪坐标依赖。本文提出 StatInv：对每个 $(layer,head)$ 沿视觉 token 轴取 max / mean / entropy 三个对称统计量，得到与 $T$ 无关、严格排列不变的 $3LH$ 维表示，并以此训练经特征标准化的逻辑回归分类器。在 InstructBLIP-Vicuna-7B 上复现 PIP 主实验（98.75\% accuracy、98.50\% adversarial recall），并以 PGD-only 训练在四种攻击共有的 974 张测试图像上将 AUROC 从 PIP-SVM 的 0.9921/0.9624/0.9953/0.9433 提升至 0.9990/0.9833/0.9996/0.9787，统一 1\% FPR 下的 TPR 提升 +0.048 至 +0.240（1000 次配对 bootstrap 的 95\% CI 均不跨 0）。机制消融与等维 PCA/DeepSets 对照表明：在固定 Q-Former 干净顺序下，等维坐标固定基线已可匹配甚至略超 StatInv，相对 PIP-SVM 的 AUROC 增益主要来自降维与正则化，具体统计矩的选择次要；StatInv 不可替代的价值在于严格置换不变性（打乱后坐标固定基线跌至 0.38--0.49，StatInv 严格不变）与不随视觉 token 数 $T$ 变化的固定维度表示，并在四个现代架构上相对最优坐标固定基线取得统计显著的检测增益（AUROC 0.9495/0.9788/0.9967/0.9992）。
 \end{abstract}
 
 \begin{IEEEkeywords}
