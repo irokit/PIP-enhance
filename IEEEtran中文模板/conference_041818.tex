@@ -70,7 +70,7 @@ LVLM 同时包含视觉与文本分支，检测时还需要控制额外推理成
 
 \item \textbf{RQ2：StatInv 的收益来自排列不变性，还是仅仅来自降维与分类器替换？} 本文通过统计量消融、等维 PCA+LR 对照（PCA 维度等于 StatInv 输出维度）与测试时 token 顺序打乱测试分离两类因素。
 
-\item \textbf{RQ3：StatInv 相对 PIP-SVM 等坐标固定基线的优势能否迁移到更新的模型架构？} 本文在四个非 Vicuna 架构上验证：BLIP-2 + OPT-2.7B（不同语言模型家族与视觉-语言投影器/提示格式，6×12×32 Q-Former cross-attention）、Qwen2.5-VL-3B-Instruct\cite{qwen25vl}（无 Q-Former 的原生 MLLM，36×16×256 动态图像 token 自注意力）、LLaVA-1.5-7B\cite{llava15}（无 Q-Former，32×32×576 图像 token，ViT + MLP 投影器）与 InternVL3.5-4B（InternViT + pixel-shuffle + Qwen3-4B，36×32×256 图像 token）。与 PIP 原文 §5.4 一致，每个模型均在 974 张共同测试图像上单独优化自身 PGD 对抗图像后评测；跨架构部分仅评测自身 PGD，不含 C\&W / AutoAttack / UAP。此外，第~\ref{sec:crossres} 节与附录~\ref{app:crossatk} 分别在 Qwen2.5-VL 上补充两项部署相关验证：同一模型不同输入分辨率下的冻结权重复用，以及原生 token 架构上 PGD 单攻击训练对其它攻击的泛化表现。
+\item \textbf{RQ3：StatInv 相对 PIP-SVM 等坐标固定基线的优势能否迁移到更新的模型架构？} 本文在四个非 Vicuna 架构上验证：BLIP-2 + OPT-2.7B（不同语言模型家族与视觉-语言投影器/提示格式，6×12×32 Q-Former cross-attention）、Qwen2.5-VL-3B-Instruct\cite{qwen25vl}（无 Q-Former 的原生 MLLM，36×16×256 动态图像 token 自注意力）、LLaVA-1.5-7B\cite{llava15}（无 Q-Former，32×32×576 图像 token，ViT + MLP 投影器）与 InternVL3.5-4B（InternViT + pixel-shuffle + Qwen3-4B，36×32×256 图像 token）。与 PIP 原文 §5.4 一致，每个模型均在 974 张共同测试图像上单独优化自身 PGD 对抗图像后评测；跨架构部分仅评测自身 PGD，不含 C\&W / AutoAttack / UAP。此外，第~\ref{sec:crossres} 节与附录 D 分别在 Qwen2.5-VL 上补充两项部署相关验证：同一模型不同输入分辨率下的冻结权重复用，以及原生 token 架构上 PGD 单攻击训练对其它攻击的泛化表现。
 
 \end{itemize}
 
@@ -455,7 +455,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 
 跨架构增益从 BLIP-2 的 $+0.1414$ 递减至 InternVL3.5-4B 的 $+0.0025$，并非单纯由 token 轴长度决定：一方面，自身 PGD 的 ASR 在 195 张测试图像上从 0.5641（BLIP-2）到 0.7538（InternVL3.5-4B）不等，攻击强度越高，所有检测器的可分性都越接近饱和，StatInv 的相对空间随之收窄；另一方面，连接器范式也有影响：BLIP-2 使用独立训练的 Q-Former 提示槽位，其索引坐标与攻击语义关联最弱，而 LLaVA-1.5 / Qwen2.5-VL / InternVL3.5-4B 采用原生 patch token 与更大规模视觉编码器，坐标固定基线已能利用部分局部结构。表~\ref{tab:cross} 与附录表~\ref{tab:shuffle} 的打乱对照进一步表明，坐标依赖在四个模型上均存在，且主要由对称归约消除；附录表~\ref{tab:shuffle} 另给出 DeepSets 多种子方差。
 
-评估规范上，本文结果体现三个差异：同攻击 AUROC 高不代表跨攻击 TPR 高；平衡数据集上的高 precision 不代表低基础率下仍可用；不同检测器的默认 tpr95 阈值对应不同 FPR，必须报告同 FPR 下的 TPR 才能公平比较。因此 AI 安全评估应同时报告 AUROC、同 FPR TPR、FPR 与低基础率 precision。关于 attention 信号上游载体的 Q-Former 因果 patching 见附录 B（Q-Former 因果 patching）。
+评估规范上，本文结果体现三个差异：同攻击 AUROC 高不代表跨攻击 TPR 高；平衡数据集上的高 precision 不代表低基础率下仍可用；不同检测器的默认 tpr95 阈值对应不同 FPR，必须报告同 FPR 下的 TPR 才能公平比较。因此 AI 安全评估应同时报告 AUROC、同 FPR TPR、FPR 与低基础率 precision。关于 attention 信号上游载体的 Q-Former 因果 patching 见附录 B。
 
 \subsection{局限性与计算开销}\label{sec:limits}
 
@@ -467,7 +467,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 
 \item AutoAttack/UAP 测试样本由本文重新生成，未穷尽攻击参数与组合；UAP 生成过程本身的攻击成功率仅 10.2\%，使 UAP 类样本更具判别难度，相关结论限于当前实现；
 
-\item 跨架构部分仅优化各模型自身 8 步 PGD，未在各自模型上重新生成 C\&W / AutoAttack / UAP 攻击；因此跨攻击泛化结论仅在主模型 InstructBLIP-Vicuna-7B 上得到验证；
+\item 跨架构部分的三类坐标固定基线与 StatInv 仅在各自模型上评测自身 8 步 PGD，未在四个模型上逐一重跑 C\&W / AutoAttack / UAP；跨攻击泛化在主模型 InstructBLIP-Vicuna-7B 上完整验证，并在无 Q-Former 的 Qwen2.5-VL-3B 上以补充实验复核（附录~\ref{app:crossatk}）；
 
 \item 四个跨架构模型的检测头均在各自训练池上独立拟合，跨模型权重复用未验证；第~\ref{sec:crossres} 节在同一 Qwen2.5-VL 上验证了同一模型内的跨分辨率权重复用，但需目标分辨率的无标签干净样本做标准化校准，且 \(576\to256\) 方向的 AUROC 较同分辨率参考低 0.1019；这与本文 shuffle 实验的边界一致：$\Phi(\pi a)=\Phi(a)$ 描述的是缓存注意力张量的特征级性质，而非输入图像重排后端到端的不变性（位置编码与因果顺序会改变 $a$ 本身）。各模型自身 PGD 的 ASR 亦不相同，表~\ref{tab:cross} 的绝对 AUROC 不宜直接横向排名；
 
@@ -538,7 +538,7 @@ InternVL3.5-4B & 0.7538 & \shortstack{0.9956\\0.9961\\0.9960} & \shortstack{0.99
 
 \end{thebibliography}
 
-\appendices
+\appendix
 
 
 \subsection{四种攻击的详细配置}\label{app:attacks}
@@ -645,9 +645,30 @@ InternVL3.5-4B & DeepSets（3 种子） & -- & -- & -- & $0.9998\pm0.0001$ \\
 
 \subsection{原生 MLLM 上的跨攻击泛化补充验证}\label{app:crossatk}
 
-为确认第~\ref{sec:rq1} 节观察到的“同攻击高可分、跨攻击显著下降”并非 InstructBLIP Q-Former 的产物，本文在无 Q-Former 的原生 MLLM Qwen2.5-VL-3B-Instruct 上补充了一组自身攻击的多攻击评测。已有统一网格结果（1341 训练 / 974 测试，Vicuna 迁移 PGD 训练，各攻击在 Qwen 自身 VQA loss 上生成）显示，仅用 PGD 训练的 StatInv 在自身 PGD 上 AUROC 为 0.9671（TPR@1\%FPR 0.4774），而在 C\&W 上降至 0.7460（0.0626）；AutoAttack 与 UAP 则分别为 0.9793 与 0.9834，加入 C\&W 训练后 C\&W 升至 0.8917。
+为确认第~\ref{sec:rq1} 节观察到的“同攻击高可分、跨攻击显著下降”并非 InstructBLIP Q-Former 的产物，本文在无 Q-Former 的原生 MLLM Qwen2.5-VL-3B-Instruct 上补充两组多攻击评测，结果汇总于表~\ref{tab:crossatk}。
 
-为排除该缺口来自跨模型迁移 PGD 训练协议，本文进一步用可微的 Qwen 图像处理与逆梯度映射，直接在 Qwen 自身 VQA 生成 loss 上优化 120 张 COCO 图像的 PGD（8 步）、C\&W（$L_2$/Adam，12 步）与 APGD-CE（20 步），攻击成功率分别为 0.1750、0.1333 与 0.1333；以 96 张训练 / 24 张测试、5 折 CV 选定 \(C=0.1\) 训练 PGD-only StatInv 检测器后，三种攻击的 AUROC 分别为 1.0000 / 1.0000 / 0.9965。两组结果共同说明：跨攻击可分性差距随训练协议、攻击强度与样本量而变，在原生 token 架构上既可能表现为 C\&W 的明显缺口，也可能因自身 PGD 训练与扰动幅度更大而整体饱和；但“同攻击可分性不等于跨攻击可分性”这一结论并不依赖 Q-Former，攻击流形差异是跨架构共有的现象。
+\begin{table}[H]
+\centering
+\caption{Qwen2.5-VL-3B 上 PGD-only 训练的 StatInv 跨攻击评测（AUROC / TPR@1\%FPR）}
+\label{tab:crossatk}
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\columnwidth}ccc}
+\toprule
+训练协议（训练 / 测试） & PGD & C\&W & AutoAttack / UAP \\
+\midrule
+Vicuna 迁移 PGD（1341 / 974） & \shortstack{0.9671\\0.4774} & \shortstack{0.7460\\0.0626} & \shortstack{0.9793 / 0.9834\\0.6448 / 0.6766} \\
+Qwen 自身 PGD（96 / 24） & \shortstack{1.0000\\1.0000} & \shortstack{1.0000\\1.0000} & \shortstack{0.9965 / --\\0.9583 / --} \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\parbox[t]{\columnwidth}{\footnotesize \raggedright\arraybackslash 第一行为已有统一网格结果（各攻击在 Qwen 自身 VQA loss 上生成，加入 C\&W 训练后 C\&W 升至 0.8917）；第二行为本文新增的 120 张 COCO 自身攻击结果（PGD / C\&W / APGD-CE 的 ASR 分别为 0.1750 / 0.1333 / 0.1333，未生成 UAP）。每格上行为 AUROC、下行为 TPR@1\%FPR。}
+\end{table}
+
+表~\ref{tab:crossatk} 第一行为已有统一网格结果（1341 训练 / 974 测试，Vicuna 迁移 PGD 训练，各测试攻击在 Qwen 自身 VQA loss 上生成）：仅用 PGD 训练的 StatInv 在自身 PGD 上 AUROC 为 0.9671（TPR@1\%FPR 0.4774），而在 C\&W 上降至 0.7460（0.0626）；AutoAttack 与 UAP 分别为 0.9793 与 0.9834，加入 C\&W 训练后 C\&W 升至 0.8917。
+
+为排除该缺口来自跨模型迁移 PGD 训练协议，表~\ref{tab:crossatk} 第二组用可微的 Qwen 图像处理与逆梯度映射，直接在 Qwen 自身 VQA 生成 loss 上优化 120 张 COCO 图像的 PGD（8 步）、C\&W（$L_2$/Adam，12 步）与 APGD-CE（20 步），攻击成功率分别为 0.1750、0.1333 与 0.1333；以 96 张训练 / 24 张测试、5 折 CV 选定 \(C=0.1\) 训练 PGD-only StatInv 检测器后，三种攻击的 AUROC 分别为 1.0000 / 1.0000 / 0.9965。两组结果共同说明：跨攻击可分性差距随训练协议、攻击强度与样本量而变，在原生 token 架构上既可能表现为 C\&W 的明显缺口，也可能因自身 PGD 训练与扰动幅度更大而整体饱和；但“同攻击可分性不等于跨攻击可分性”这一结论并不依赖 Q-Former，攻击流形差异是跨架构共有的现象。
 \setlength{\tabcolsep}{2pt}
 
 \end{document}
